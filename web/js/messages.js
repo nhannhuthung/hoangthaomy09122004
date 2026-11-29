@@ -75,7 +75,7 @@ const MESSAGES = `
 49. you don't have to answer every demand immediately, give yourself room to think and process.
 50. taking care of yourself is not selfish, you deserve care too.
 51. you don't have to be strong every moment, you are allowed to have difficult days.
-52. protect your peace without feeling guilty for choosing yourself.
+52. choosing yourself is not selfish actually, you choose peace for yourself, so don't feel too guilty about it.
 53. rest your mind, soften your expectations and give yourself time.
 54. you are allowed to step away from what drains you.
 55. give yourself a permission to slow down when your mind needs a break.
@@ -172,7 +172,7 @@ const MESSAGES = `
 146. if it doesn't happen the way you wanted, it will happen in a better way than you imagined.
 147. what they hate you is missing in them. keep shining.
 148. everything will come to you at the perfect time, in a way that is beyond your expectation.
-149. you are so much more that the negative thoughts in your head.
+149. don't let the negative thoughts in your head fool yourself. you are so much more than those words.
 150. just because you're having a rough day doesn't mean you're a mess. struggling is part of being human. you're still awesome even on the tough days.
 151. you are allowed to rest, the world can wait a little.
 152. just because you could be doing more, doesn't mean you aren't doing enough.
@@ -457,7 +457,7 @@ const MESSAGES = `
 431. there are no wrong decisions, because every choice simply takes you exactly where you're meant to go.
 432. from the many hopes, i hope thay you live with a calm heart.
 433. if you don't know what to pursue in life right now, pursue yourself. pursue becoming the healthiest, happiest, most healed, most present, most confident version of yourself.
-434. your self-love must be stronger than your desire to be loved. don't get so caught up in being someone else's favourite person that you forget to enjoy being your ow.
+434. your self-love must be stronger than your desire to be loved. don't get so caught up in being someone else's favourite person that you forget to enjoy being your own.
 435. there is so much more to life than the present.
 436. what others think of you has nothing to do with who you are.
 437. you don't have to be perfect to be deserving of good things.
@@ -475,54 +475,147 @@ const MESSAGES = `
 449. one day, you're gonna sit down and congratulate yourself. you will smile and say it was hard but you made.
 450. just because you would do it for them doesn't mean they would do it for you.
 451. if they wanted to, they would because when you wanted to, you did.
-456. set a goal and take it as a direction, not something you must achieve; then you will work more efficiently and enjoy the progress.
-457. you have completely no idea how beautiful you are in my eyes.
-458. eat good, drink good, feel good, it's all good. feel like limbo, enjoy the tempo of your life.
-459. it's okay to not know how to put your feelings into words. 
-460. it's okay. it will be okay. you're okay. you will be okay.
-461. it's okay to feel lost. you're not behind, you're just on your own path.
-462. maybe living your best life just means slowing down enough to see how good it already is.
-463. your death will come on an ordinary day, in the middle of unfinished plans, and the world will continue without you. so live a little more.
-464. the most dangerous form of blindness is believing that your perspective is the only reality.
-465. the magic in your childhood wasn't because you were a child, it was because you were living in the present.
-466. the way you speak to yourself matters.
-467. be kind to yourself. you deserve it.
-468. talk to yourself like someone you love.
-469. love yourself like the way you wish they did.
-470. don't lose belief in yourself, you are so deserving.
-471. i hope you never forget how many beautiful things there are about you.
-472. you are loved no matter how you feel.
-473. you still haven't met all of the people who are going to love you.
-474. sometimes people pretend you're a bad person so they don't feel guilty for how they treated you.
-475. i hope you know that even when i'm not around, i'm always rooting for you.
-476. did you drink water today or just matcha?
-477. a beautiful thing is never perfect. you are not perfect and you are still beautiful.
-478. what's coming is better that what's gone.
-479. don't ruin your beautiful soul to fit into an ugly society.
-480. dear you, who cried yourself to sleep and still got up and chose yourself in the morning, i'm so proud of you.
-481. stop shrinking yourself just to make someone else feel whole.
-482. don't lose yourself, okay? i know it's hard, but you are going to be okay. don't lose yourself to all of this stress. you are okay, you are you and you are going to be just fine.
-483. you don't have to be where someone else is to be exactly where you need to be. take your time, take a breath, keep going. this life is yours. you will never be late in life, it is your life.
-484. you love the ocean but doesn't mean you really have to drown in it to prove people that you do.
-485. people don't always treat you like how they feel about you. sometimes they treat you based on the state of mind they're in. they will unintentionally hurt you because they're at war with themselves and suffering with things that has nothing to do with you.
-486. we all have two lives. the second begins when you realize you only have one. live right now, because you do not know when you won't have any more time.
-487. i hope you fall in love with being alive.
-488. kill the urge to be chosen. choose yourself.
-489. you are never too much and you are always enough.
-490. you spend most of your life inside your head. make it a nice place to be.
-491. in a world with a million choices, i hope you choose your own happiness first.
-492. never regret having a good heart. everything good comes back to you, multipled.
-493. please live for yourself. don't forget this life is yours, not somebody else's. live beautifully, love vibrantly and celebrate to the fullest. dance for yourself, sing for yourself. be kind to yourself.
-494. i've seen your heart and it is very pretty. it would be the shame if you didn't show it off more, i bet the world would appreciate it even more than me.
-495. you're not too much. you're just not for everyone.
-496. thinking about it fifty times won't change what happened once.
-497. just because something feels different doesn't mean it's bad. in fact, if you know the familiar thing didn't work, it's probably a better idea to try it differently.
-498. you can sympathize with the blind who never get to see daylight, with the deaf who never get to hear the melodies of nature, with the mute who cannot give voice to the deepest cries of their souls. yet, you show no pity for the blindness of your heart, the deafness of your soul, or the silence of your conscience.
-499. some people carry a different kind of light. you don't see it in their eyes or their smile. you feel it, in the way everything becomes a little more beautiful when they're around. you are one of those people.
-500. when your head gets mean to you, come stay in mine a while. you've only ever been loved in here.
-501. if you're sad, i won't tell you to have a good day. instead, just simply have a day. stay alive, feed yourself, drink lots of water. don't give up on yourself just yet, things will get better soon.
-502. you are not hard to love, you just have a big heart and sometimes people can't handle that.
-503. rain keeps pouring, tears sprout mushrooms, but the sun is gonna dry it all up.
+452. set a goal and take it as a direction, not something you must achieve; then you will work more efficiently and enjoy the progress.
+453. you have completely no idea how beautiful you are in my eyes.
+454. eat good, drink good, feel good, it's all good. feel like limbo, enjoy the tempo of your life.
+455. it's okay to not know how to put your feelings into words. 
+456. it's okay. it will be okay. you're okay. you will be okay.
+457. it's okay to feel lost. you're not behind, you're just on your own path.
+458. maybe living your best life just means slowing down enough to see how good it already is.
+459. your death will come on an ordinary day, in the middle of unfinished plans, and the world will continue without you. so live a little more.
+460. the most dangerous form of blindness is believing that your perspective is the only reality.
+461. the magic in your childhood wasn't because you were a child, it was because you were living in the present.
+462. the way you speak to yourself matters.
+463. be kind to yourself. you deserve it.
+464. talk to yourself like someone you love.
+465. love yourself like the way you wish they did.
+466. don't lose belief in yourself, you are so deserving.
+467. i hope you never forget how many beautiful things there are about you.
+468. you are loved no matter how you feel.
+469. you still haven't met all of the people who are going to love you.
+470. sometimes people pretend you're a bad person so they don't feel guilty for how they treated you.
+471. i hope you know that even when i'm not around, i'm always rooting for you.
+472. did you drink water today or just matcha?
+473. a beautiful thing is never perfect. you are not perfect and you are still beautiful.
+474. what's coming is better that what's gone.
+475. don't ruin your beautiful soul to fit into an ugly society.
+476. dear you, who cried yourself to sleep and still got up and chose yourself in the morning, i'm so proud of you.
+477. stop shrinking yourself just to make someone else feel whole.
+478. don't lose yourself, okay? i know it's hard, but you are going to be okay. don't lose yourself to all of this stress. you are okay, you are you and you are going to be just fine.
+479. you don't have to be where someone else is to be exactly where you need to be. take your time, take a breath, keep going. this life is yours. you will never be late in life, it is your life.
+480. you love the ocean but doesn't mean you really have to drown in it to prove people that you do.
+481. people don't always treat you like how they feel about you. sometimes they treat you based on the state of mind they're in. they will unintentionally hurt you because they're at war with themselves and suffering with things that has nothing to do with you.
+482. we all have two lives. the second begins when you realize you only have one. live right now, because you do not know when you won't have any more time.
+483. i hope you fall in love with being alive.
+484. kill the urge to be chosen. choose yourself.
+485. you are never too much and you are always enough.
+486. you spend most of your life inside your head. make it a nice place to be.
+487. in a world with a million choices, i hope you choose your own happiness first.
+488. such a privilege to have a good heart. everything good comes back to you, multipled.
+489. please live for yourself. don't forget this life is yours, not somebody else's. live beautifully, love vibrantly and celebrate to the fullest. dance for yourself, sing for yourself. be kind to yourself.
+490. i've seen your heart and it is very pretty. it would be the shame if you didn't show it off more, i bet the world would appreciate it even more than me.
+491. you're not too much. you're just not for everyone.
+492. thinking about it fifty times won't change what happened once.
+493. just because something feels different doesn't mean it's bad. in fact, if you know the familiar thing didn't work, it's probably a better idea to try it differently.
+494. you can sympathize with the blind who never get to see daylight, with the deaf who never get to hear the melodies of nature, with the mute who cannot give voice to the deepest cries of their souls. yet, you show no pity for the blindness of your heart, the deafness of your soul, or the silence of your conscience.
+495. some people carry a different kind of light. you don't see it in their eyes or their smile. you feel it, in the way everything becomes a little more beautiful when they're around. you are one of those people.
+496. when your head gets mean to you, come stay in mine a while. you've only ever been loved in here.
+497. if you're sad, i won't tell you to have a good day. instead, just simply have a day. stay alive, feed yourself, drink lots of water. don't give up on yourself just yet, things will get better soon.
+498. you are not hard to love, you just have a big heart and sometimes people can't handle that.
+499. rain keeps pouring, tears sprout mushrooms, but the sun is gonna dry it all up.
+500. this life is your garden you decide what gets to grow and what gets to keep.
+501. be so completely yourself that everyone else feels safe to be themselves too.
+502. when you take a picture of the moon, you never say the moon is ugly, instead you blame the camera couldn't capture how beautiful the moon really is. so whenever you doubt yourself, remember, it's never you that's lacking, it's just some people can't capture your true beauty.
+503. you can be mad as a mad dog at the way things went. you can swear and curse the fates, but when it comes to the end, you have to let go.
+504. confidence isn't thinking everybody will like you. it's realizing they don't have to.
+505. years ago you had problems you don't even remember, but it seemed like such a big deal at the time. and yet here you are. this too shall pass.
+506. make your heart the prettiest thing about you.
+507. choose a day to rest or your body will choose one for you.
+508. anything that lights the spark in you is worth a little bit of time every day.
+509. you still have so many years to meet so many people you never knew you could love and be loved so much.
+510. you will never speak to anyone more than you speak to yourself in your head. be kind to yourself. always.
+511. love the parts of you that no one claps for.
+512. healing is complicated. you might feel hurt, lonely, empty, but you are doing beautifully.
+513. if it's been hard lately to believe something good for yourself, but worry, i believe so many good things, so much light are coming that you still don't know about yet. you don't have to believe any of that today, but i've got enough belief for both of us.
+514. you don't have to round out all of your rough edges so that your touch does not sting people. just be yourself and people will find their ways to be with you.
+515. Alice had to fall before she could reach Wonderland. so stand up and keep going if you fall, even a million times.
+516. some days hurt, some days heal. no matter what, keep going.
+517. life might not go the way you planned, and that's okay. just learn to accept things and trust the timing. everything happens for a reason.
+518. stay positive and make the best out of what life threw at you. 
+519. i hope you never forget that you're deserving of a life that feels like endless sunshine and loveliness.
+520. i hope you never forget that through some seasons were marked by grief and pain. there's still a world of love and light you're yet to gain.
+521. i hope you never forget that somewhere, someone is smiling at the thought of how far you've come and how much further you'll go.
+522. i hope you never forget that you yourself are worthy of the same love you give in abundance to the people around you.
+523. i hope you never forget that your existence is a gift to this world that keeps on giving.
+524. what is ahead of you is worth living for.
+525. your worth does not depend on someone else's opinion.
+526. life will ebb and flow but you are worthy of the highs and strong enough for the lows.
+527. there is not a day you go unheard. there is not a night you are unseen. i want to reach into the dark and light of you and love both.
+528. you deserve to be loved. not liked, not lusted after, not settled for, but loved.
+529. we have said goodbye before. so, i suppose it stands to reason. we might say hello again.
+530. you don't have to be fully healed to give or receive love, to go after that dream, to get to that next level. healing is a constant state.
+531. you're the most permanent thing in your life. choose you, always.
+532. you are not overreacting. we all have different sensitivity. if it hurts, it hurts.
+533. it's okay to be alone sometimes. to be alone doesn't mean to be lonely. it means the mind is not influenced and contaminated by society.
+534. be enough for yourself first. the rest of the world can wait.
+535. you deserve to be loved without having to hide the parts of yourself that you think are unlovable.
+536. allow yourself to be proud of yourself and all of the progress you've made. especially the progress that no one else has seen.
+537. if today, all you did was hold yourself together, i am proud of you.
+538. be kind to yourself today. there were enough days you weren't.
+539. be open to learn, unlearn, and relearn.
+540. may your life surprise you with things you didn't know you were missing.
+541. take your time, catch your breath and then get back up. you don't have to rush your way back to yourself.
+542. maybe you don't need a five-year plan. maybe you just need to know what feels right for the next five minutes.
+543. silly you for not seeing how much light you carry.
+544. be patient, sometimes the wait is longer because the blessing is bigger.
+545. i hope you know your presence is a gift in so many people's lives and you matter.
+546. mistakes help guiding you to the right path, they don't define who you are.
+547. you will lose yourself more than once. you will find yourself more than once. 
+548. don't downgrade your dreams to match your reality. upgrade your faith to match your vision.
+549. some seasons won't give you much to celebrate, but they'll give you plenty of reasons to grow.
+550. you don't have to match anyone else's rhythm just to prove you're moving.
+551. life won't always feel light, but you'll always find a way to carry it.
+552. you won't always know where you're heading, but trust the parts of you that keep walking.
+553. not every beautiful thing in your life needs an audience to make it meaningful.
+554. you don't have to bloom loudly, some of the most beautiful things grow in silence.
+555. a lot of beautiful things are waiting on roads that didn't make sense in the beginning. so if all you can do right now is take one more step, take it gently.
+556. keep being the person who gives life one more chance. one more try. one more step. one more sunrise where you decide not quit on yourself.
+557. if you need a moment, take it. the things meant for you will still be there.
+558. you are allowed to put things down. the worries. the expectations. the pressure to have everything figured out. the belief that you must keep going at full speed no matter how tired you are.
+559. the things that once broke your heart, tested your strength, and made you question if you'd ever feel okay again will become quiet reminders of how far you've come.
+560. some storms arrive not to ruin you, but to teach you how strong your roots are.
+561. even on your slowest days, you are still becoming someone worth meeting.
+562. some versions of you are still being built in silence, in slow mornings, in tired nights, and in the days that feel like nothing is changing at all. 
+563. you don't have to earn your pausem you're allowed to breathe without proving anything.
+564. rest isn't a reward you win after pushing yourself to the edge. it's something you deserve simply because you exist.
+565. the path ahead may be uncertain, but so were the steps that brought you here.
+566. you don't have to carry the whole world today. just carry yourself a little further.
+567. progress doesn't always roar. sometimes it shows up as a whisper that says: "just a little more. you're doing better than you think." and that small distance you cover today, it still counts, it always does.
+568. not everyday is about lifting mountains. some are about taking one steady step, then another, even if your hands are full and your heart feels tired.
+569. you are allowed to pivot without calling it failure.
+570. may your good heart be in good hands.
+571. please never stop talking passionately about the things you love.
+572. i hope life gets really good for you. i hope your happiest days are still ahead of you. i hope the things you're working toward become things you're proud of.
+573. i hope one day, you look around at the life you've built and realize it's everything you once wished for. keep going. you deserve to see that happen. 
+574. i see every effort you make even when no one notices. i'm proud of the strength you carry and the passion you put into everything you do. i'll always be right here cheering for you.
+575. if someone likes you, you will know. filling your own cup and let them fall in love with you with the overflow.
+576. may you never become so busy surviving that you forget to notice the sky, the nature, your surroundings.
+577. it's okay if today was just about getting through it.
+578. keep the sun in your heart.
+579. life is going to work out perfectly. all the right things are going to happen. all the right people are going to come, and all the wrong people are going to leave.
+580. i hope you know that your presence makes someone's life brighter. your laugh, your energy, the way you care. it all matters more than you realize.
+581. certain people or situations can make you question about yourself sometimes. they can make you wondet if you're too much, not enough, difficuly to love, easy to forget. but someone else's inability to recognize and hold your light doesn't make it any less bright.
+582. it's find to fake it 'til you make it, 'til you do, 'til it's true.
+583. don't be afraid of disappointing people by abandoning your feelings and boudaries. you also need respect from them.
+584. i hope one day you meet yourself through another soul and see how lovely and kind you really are.
+585. your potential is endless and your ability is infinity, you can be anything and everything you want.
+586. you are loved, you are adored. don't forget that.
+587. there is so much still left to live and experience. things can get better. things will get better.
+588. sometimes you get so caught up in the pressures of growing up, working hard and facing the real world that you forget the simple joys that made you who you are.
+589. you deserve the biggest hug for surviving alone in silence. i'm so proud of you. thank you for choosing life again and again. thank you for existing you've got this.
+590. the sun will rise and shine again, and so will you.
+591. i hope you never forget how unbelievably loved and cherished you are. i hope that is never something you have to doubt.
+592. there are awful people in the world and awful things happen. but wonderful people also exist and wonderful things happen too. and if you focus too much on the negative, you miss all the positive.
 
 
 [Happy Birthday!] | Hoàng Thảo My | <3 (December 9th)
