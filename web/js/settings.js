@@ -9,8 +9,11 @@ const GITHUB_REPO = "nhannhuthung/hoangthaomy09122004";
 const HER_TIME_ZONE = 7;
 // the effect on a note's [marked] words, by day ("month-day"): party, christmas, newyear or pink (other days: pink)
 const NOTE_EFFECTS = { "12-9": "party", "12-24": "christmas", "12-25": "christmas", "12-31": "newyear", "1-1": "newyear", "3-8": "pink", "10-20": "pink" };
+// a background on special days ("month-day"): confetti, fireworks, santa or lanterns (from T_BACKDROP on)
+const DAY_BACKDROPS = { "12-9": "confetti", "12-24": "santa", "12-25": "santa", "12-31": "fireworks", "1-1": "fireworks",
+                        "3-8": "lanterns", "10-20": "lanterns" };
 const LINE_DELAY = 1.0;          // pause (s) after a line has typed out, before the next one starts
-const TYPE_SPEED_MIN = 10;       // letters per second the note types at ...
+const TYPE_SPEED_MIN = 12;       // letters per second the note types at ...
 const TYPE_TIME_MAX = 12;        // ... but a long note types faster, so it never takes longer than this (s) to type out
 const MESSAGE_PK = 26;           // size of the note in a 965 px tall window (it scales with the window)
 const GRID_ROWS = 90;            // rows of characters to fit in the window - more = finer
@@ -23,7 +26,7 @@ const ROSE_COLORS = [
   ["#f48fb1", "#de3163", "#a8183f", "#cf2f86"],    // cerise
   ["#7aa3f3", "#87ceeb", "#2a6cc4", "#3fb6cf"],    // sky blue (periwinkle, sky blue, deeper blue, turquoise)
 ];
-const SHADE_DAYS = 3;            // days from one colour to the next (1: a new colour every day)
+const SHADE_DAYS = 7;            // days from one colour to the next (1: a new colour every day)
 // TEMPORARY, for reviewing the colours: each day of the cycle goes by in this many seconds, from her birthday on.
 // Set it back to 0 before you push!
 const COLOR_REVIEW = 0;
@@ -46,6 +49,7 @@ const T_BLOOM = 4.0;             // the rose on top opens, then the ring round i
 const TIER_GAP = 1.6;            // ... each ring that much later
 const OPEN = 3.0;                // seconds it takes one rose to open
 const T_SPIN = 11.4, SPIN = 0.22, SPIN_PERIOD = 13.0;   // then the bouquet swings gently
+const T_BACKDROP = 11.4;         // the special days' background starts: confetti, fireworks, Santa, lanterns
 const T_HINT = [13.5, 19.5];     // the "drag to spin" hint at the top (until she has turned the bouquet once)
 const T_MSG = 11.8;              // the note starts typing
 const T_FALL = 12.4;             // petals start drifting down

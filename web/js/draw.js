@@ -47,10 +47,12 @@ function draw(t, idle) {
     f = frame(t, rows, cols, cw, ch);
     const o = f.over;
     drawCells(o.sky);
+    if (BACKDROP) drawBackdrop(t, f.g, f.note, false);
     drawBouquet(f.g);
     for (const [x, y, chr, col2] of o.loose) { ctx.fillStyle = PALETTE[col2]; ctx.fillText(chr, Math.round(x * cw + ox), Math.round(y * ch + oy)); }
     drawCells(o.sparks);
     drawCells(o.drawing);
+    if (BACKDROP) drawBackdrop(t, f.g, f.note, true);
     if (f.note) drawNote(f.note);
   }
   glow();
@@ -74,6 +76,52 @@ function drawHint(t) {                  // what she can do, fading in and out at
   ctx.globalAlpha = 0.85 * a; ctx.fillStyle = "rgb(201,155,255)";
   ctx.fillText(HINT, view.W / 2, view.padT + 10);
   ctx.globalAlpha = 1; ctx.textAlign = "left";
+}
+let bouquetBox = null;
+function boxOf(g) {                     // where the bouquet is in the window (px), padded a little: { x0, x1, y0, y1 }
+  const { cw, ch, ox, oy, rows, cols } = view;
+  let r0 = rows, r1 = -1, c0 = cols, c1 = -1;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (!g.char[r * cols + c]) continue;
+    if (r < r0) r0 = r; if (r > r1) r1 = r; if (c < c0) c0 = c; if (c > c1) c1 = c;
+  }
+  if (r1 < 0) return { x0: view.W / 2, x1: view.W / 2, y0: view.H / 2, y1: view.H / 2 };
+  return { x0: ox + (c0 - 2) * cw, x1: ox + (c1 + 3) * cw, y0: oy + (r0 - 1) * ch, y1: oy + (r1 + 2) * ch };
+}
+function drawBackdrop(t, g, note, front) {   // the special day's background - behind the bouquet (or, front: over it) and faint behind the note
+  const { cw, ch, ox, oy, rows, cols, font, W, H } = view, clear = note ? note.clear : null, key = `${W}x${H}`;
+  if (!bouquetBox || bouquetBox.key !== key) {          // (once it has grown - then it holds still, so the bursts do too)
+    if (t < T_BACKDROP) return;
+    bouquetBox = { key, ...boxOf(g) };
+  }
+  let size = 0;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const where = (x, y) => {                              // over the bouquet (behind it, so hidden) or behind the note (faint)?
+    const r = Math.floor((y - oy) / ch), c = Math.floor((x - ox) / cw);
+    if (r < 0 || r >= rows || c < 0 || c >= cols) return 1;
+    if (!front && g.char[r * cols + c]) return 0;
+    return clear && r >= clear[0] && r < clear[1] && c >= clear[2] && c < clear[3] ? 0.2 : 1;
+  };
+  const put = (x, y, chr, colour, alpha, scale, solid) => {
+    if (alpha < 0.03 || x < -20 || x > W + 20 || y < -20 || y > H + 20) return;
+    alpha *= where(x, y);
+    if (alpha < 0.03) return;
+    if (scale !== size) { size = scale; ctx.font = `${Math.round(font * scale)}px ${MONO}`; }
+    if (solid) {                                         // a dark patch first, so what is behind doesn't show through
+      const w = 0.6 * font * scale, h = font * scale;
+      ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.fillRect(x - w / 2 - 0.5, y - h / 2 - 0.5, w + 1, h + 1);
+    }
+    ctx.globalAlpha = alpha; ctx.fillStyle = colour; ctx.fillText(chr, x, y);
+  };
+  put.glow = (x, y, radius, hex, alpha) => {             // a soft light round x, y, fading out ("#rrggbb")
+    alpha *= Math.max(0.3, where(x, y));
+    if (alpha < 0.02 || x < -radius || x > W + radius || y < -radius || y > H + radius) return;
+    const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    light.addColorStop(0, hex); light.addColorStop(0.45, hex + "66"); light.addColorStop(1, hex + "00");
+    ctx.globalAlpha = alpha; ctx.fillStyle = light; ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+  };
+  backdrop(t, W, H, font, bouquetBox, front, put);
+  ctx.globalAlpha = 1; ctx.font = `${font}px ${MONO}`; ctx.textAlign = "left"; ctx.textBaseline = "top";
 }
 function drawNote(note) {               // small letters, spaced out; the <3 beats as one; [marked] words get the day's effect
   const { cw, ch, ox, oy } = view, px = Math.max(8, Math.round(note.size * 0.62));
