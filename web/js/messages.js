@@ -616,6 +616,35 @@ const MESSAGES = `
 590. the sun will rise and shine again, and so will you.
 591. i hope you never forget how unbelievably loved and cherished you are. i hope that is never something you have to doubt.
 592. there are awful people in the world and awful things happen. but wonderful people also exist and wonderful things happen too. and if you focus too much on the negative, you miss all the positive.
+593.  sometimes not everything pans out the way you want it to. it makes you confused, sad, pissed at the world. absolutely be that for a second, or a day, or a month. but do not let it consume you.
+594. i'm proud of you. i'm proud of your progress. i'm proud of your setbacks. i'm proud that you're still trying, still fighting.
+595. the way some people treat you or criticize you doesn't determine your worth, your value, your intrinsic purpose as a human being.
+596. everything will be okay in the end. if it's not okay, then it isn't the end yet. don't give up on your dreams, your ambitions and your goals. 
+597. i know you are strong, much stronger than you think you are. you can do everything alone as you always do. but if you need someone to listen, i'm always here.
+598. i will forever be proud of you, because you are trying your best every single day.
+599. you are pretty, you are strong, you are smart, you are courageous, you are kind, you are loving, you are funny, you are bold, you are awesome. you are so much more that those words.
+600. may you be a magnet for miracles, kind people, great energy, and a thousand happy moments.
+601. you don't have to be everyone's favorite person to live a life you love.
+602. i know you are doing your best to grow even when the light is dim and the night feels long. keep being brave, you wildflower.
+603. no one's lived your life. no one's felt your pain. no one knows why you're exactly the way you are. only you know yourself and only you live your own life.
+604. stop listening to voices that don't matter. their words don't define you. you are strong, loved, and worth more than they'll ever understand.
+605. anything you lose be being real is fake. don't lose your true self just to neutralize, adapt instead.
+606. nothing is embarrassing. everything is figureoutable. there's no comparison. the best is yet to come.
+607. you are never late in life, it's your life.
+608. there's no audience to impress, no people to please, no applause to chase. do everything for yourself. don't compare your journey to others.
+609. you don't know how long you've got, or how long you've got with the people you love. so chase what matters, say the thing, take the risk, love peopel properly.
+610. stop waiting for a better time to live. this is the time. waste no more time. live your life.
+611. i hope you always remember that you are allowed to be a work in progress and still be proud of yourself.
+612. i hope you never become so busy surviving that you forget to enjoy being alive.
+613. i hope, no matter how life changes, you never lose the little spark that makes you you.
+614. you are never meant to shrink yourself just to fit into someone else's world.
+615. if you overthink, overthink the endless blessings and most beautiful outcome.
+616. you don't need to be flawless to be worthy of someone else's love, of your own love. you are enough.
+617. when no one notices how hard you're trying, i do, i'm forever and always proud of you.
+618. for all the little things that took everything you had. more than anyone will ever know. i hope you give yourself a little hug for how far you've come.
+619. i do have hope that there's something beautiful and unimaginable unfolding in your life, even if you can't see it.
+620. please never let a soul on this earth make you feel like you aren't enough.
+621. keep your heart alive, you deserve to do that for yourself.
 
 
 [Happy Birthday!] | Hoàng Thảo My | <3 (December 9th)
@@ -687,14 +716,17 @@ const yearSeed = (year) => mix32(Math.imul(year, 0x9e3779b1) ^ 0x2545f491);   //
 const rank = (year, id) => mix32((yearSeed(year) + Math.imul(id, 0x27d4eb2f)) >>> 0);
 
 const FIRST_YEAR = 2026;                // her first year with the bouquet: from her birthday in 2026
+// the days before that birthday (until Dec 8, 2026) use the messages the site had then, #1-#592 - so adding
+// messages doesn't change those days either
+const BEFORE_FIRST_YEAR = 592;
 const herYear = (y, m, d) => (m > BIRTHDAY[0] || (m === BIRTHDAY[0] && d >= BIRTHDAY[1]) ? y : y - 1);   // the year of hers that day is in, by the birthday it began on
 
 /* Which messages there were on each birthday. Each birthday's list is looked up once on GitHub - this file as it
-   was at the end of that day - and then remembered on this phone or computer. Until a birthday has passed, or
-   without a connection, the messages as they are now stand in. */
+   was at the end of that day in her time zone - and then remembered on this phone or computer. Until a birthday
+   has passed, or without a connection, the messages as they are now stand in. */
 const MESSAGES_PATH = "web/js/messages.js";
 const POOLS = {};                       // year -> the numbers of the messages there were on her birthday that year
-const birthdayEnd = (year) => new Date(year, BIRTHDAY[0] - 1, BIRTHDAY[1] + 1);   // the midnight after it
+const birthdayEnd = (year) => new Date(Date.UTC(year, BIRTHDAY[0] - 1, BIRTHDAY[1] + 1) - HER_TIME_ZONE * 3600000);   // the midnight after it, hers
 const poolKey = (year) => `bouquet ${GITHUB_REPO} ${year}`;
 async function fetchPool(until) {       // the message numbers in this file as it was on GitHub at that moment (null: no file yet)
   const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/commits?path=${MESSAGES_PATH}&until=${until.toISOString()}&per_page=1`);
@@ -743,7 +775,7 @@ function yearPlan(year, notes) {        // that year's messages in their order, 
   const days = numberedDays(start + 1, dayNumber(year + 1, bm, bd), notes.dated);
   const last = year > FIRST_YEAR ? yearPlan(year - 1, notes) : null;
   const known = POOLS[year];            // the messages there were on her birthday (not known yet: all of them)
-  let pool = notes.daily.filter((msg) => !known || known.has(msg.id));
+  let pool = notes.daily.filter((msg) => (year < FIRST_YEAR ? msg.id <= BEFORE_FIRST_YEAR : !known || known.has(msg.id)));
   if (!pool.length) pool = notes.daily.slice();
   const waited = new Map();             // years in a row a message didn't come up (a new one counts as 1)
   for (const msg of pool) waited.set(msg.id, !last || last.shown.has(msg.id) ? 0 : (last.waited.get(msg.id) || 0) + 1);

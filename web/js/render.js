@@ -10,6 +10,7 @@ function grids(rows, cols) {
     rose: new Int32Array(n), sid: new Int32Array(n), petal: new Int8Array(n), behind: new Uint8Array(n), mats: new Int16Array(n),
     lum: new Float32Array(n), col: new Uint16Array(n), edge: new Int8Array(n), stroke: new Int8Array(n), char: new Uint16Array(n),
     taken: new Uint8Array(n), bestLvl: new Float64Array(n), bestIdx: new Int32Array(n).fill(-1), empty: new Float64Array(n).fill(Infinity),
+    roseZ: new Float64Array(n), roseOwner: new Int32Array(n),
   };
   return G;
 }
@@ -19,14 +20,17 @@ function grids(rows, cols) {
 // turn inside them (the flowers reach out past the wrap at the sides and back, so turning the wrap too would show it
 // cutting through them)
 const WITH_WRAP = MATERIALS.map((m) => m[0] === "paper" || m[0] === "rim" || m[0] === "ribbon");
+// the roses sit over the wrap: where the wrap (and its white edge) comes in front of a rose by less than this, the
+// rose shows instead - the flower heads overhang the paper, as on a real bouquet, and its edge passes behind them
+const PAPER = MATERIALS.map((m) => m[0] === "paper" || m[0] === "rim"), ROSES_OVER_WRAP = 0.2;
 function render(t, rows, cols, aspect) {
   const g = grids(rows, cols), cells = rows * cols, spin = spinAt(t), sc = scene(t), fit = zoom(aspect);
   const view = viewMatrix(spin + userTurn.angle), wrap = userTurn.angle ? viewMatrix(spin) : view;
-  const P = sc.P, n = sc.n, M = sc.M, [ox, oy, oz] = CAM_OFF;
+  const P = sc.P, n = sc.n, M = sc.M, I = sc.I, [ox, oy, oz] = CAM_OFF;
   const ky = FOCAL * 0.5 * fit * rows, kx = FOCAL * 0.5 * fit * cols / aspect, my = MIDDLE * rows, mx = 0.5 * cols;
-  const zbuf = g.zbuf, owner = g.owner;
-  zbuf.fill(Infinity); owner.fill(-1);
-  for (let i = 0; i < n; i++) {                             // nearest point per cell wins
+  const zbuf = g.zbuf, owner = g.owner, roseZ = g.roseZ, roseOwner = g.roseOwner;
+  zbuf.fill(Infinity); owner.fill(-1); roseZ.fill(Infinity); roseOwner.fill(-1);
+  for (let i = 0; i < n; i++) {                             // nearest point per cell wins (and the nearest rose point, kept too)
     const v = WITH_WRAP[M[i]] ? wrap : view, x = P[3 * i], y = P[3 * i + 1], z = P[3 * i + 2];
     const qz = v[6] * x + v[7] * y + v[8] * z - oz;
     if (qz <= NEAR) continue;
@@ -36,12 +40,19 @@ function render(t, rows, cols, aspect) {
     if (c < 0 || c >= cols) continue;
     const cell = r * cols + c;
     if (qz < zbuf[cell]) { zbuf[cell] = qz; owner[cell] = i; }
+    if (I[i] >= 0 && qz < roseZ[cell]) { roseZ[cell] = qz; roseOwner[cell] = i; }
   }
-  mendRoses(g, sc.I);
+  for (let cell = 0; cell < cells; cell++) {                // the wrap just in front of a rose: the rose instead
+    const o = owner[cell];
+    if (o >= 0 && PAPER[M[o]] && roseOwner[cell] >= 0 && roseZ[cell] < zbuf[cell] + ROSES_OVER_WRAP) {
+      owner[cell] = roseOwner[cell]; zbuf[cell] = roseZ[cell];
+    }
+  }
+  mendRoses(g, I);
   const sid = g.sid, petal = g.petal, behind = g.behind;
   for (let c = 0; c < cells; c++) sid[c] = g.owner[c] >= 0 ? sc.I[g.owner[c]] : -1;
   petalEdges(g);
-  const N = sc.N, T = sc.T, I = sc.I, mats = g.mats, lum = g.lum, col = g.col, ow = g.owner;
+  const N = sc.N, T = sc.T, mats = g.mats, lum = g.lum, col = g.col, ow = g.owner;
   const lx = LIGHT[0], ly = LIGHT[1], lz = LIGHT[2];
   for (let cell = 0; cell < cells; cell++) {
     const o = ow[cell];
@@ -62,9 +73,9 @@ function render(t, rows, cols, aspect) {
     const depth = 1.1 - 0.3 * clamp((qz - 2.9) / 1.6, 0, 1), tone = T[o], pe = petal[cell];
     let L = clamp(((0.26 + 0.55 * diffuse + 0.32 * Math.abs(facing)) * tone + shine) * depth, 0, 1);
     L = clamp(L * (pe >= 0 ? 1.25 : behind[cell] ? 0.55 : 1), 0, 1);       // petal rims catch the light
-    if (raw === MAT.rim || (raw === MAT.paper && Math.abs(facing) < 0.3)) {   // the wrap's border stays white
-      mat = MAT.rim;
-      L = Math.max(L, 0.8) * (0.25 + 0.75 * tone);
+    if (raw === MAT.rim || (raw === MAT.paper && Math.abs(facing) < 0.3)) {   // the wrap's border stays white ...
+      if (amidRoses(sid, cell, rows, cols)) { mat = MAT.paper_in; L *= 0.6; }   // ... but just shadow where it shows between the roses
+      else { mat = MAT.rim; L = Math.max(L, 0.8) * (0.25 + 0.75 * tone); }
     }
     const s = I[o], heart = s >= 0 && s % 64 === 3 && pe < 0;               // each rose's tight middle: @
     mats[cell] = mat; lum[cell] = heart ? Math.max(L, 0.85) : L; col[cell] = colourOf(mat, L ** 0.75);
@@ -73,6 +84,16 @@ function render(t, rows, cols, aspect) {
   const stroke = g.stroke, edge = g.edge;
   for (let c = 0; c < cells; c++) stroke[c] = sid[c] >= 0 ? (petal[c] >= 0 ? 5 + petal[c] : -1) : edge[c];
   return view;
+}
+function amidRoses(sid, cell, rows, cols) { // roses close by on its left, on its right and just above it: a gap among the flowers
+  const r = (cell / cols) | 0, c = cell - r * cols;
+  let left = false, right = false, above = false;
+  for (let d = 1; d <= 3 && !left; d++) left = c - d >= 0 && sid[cell - d] >= 0;
+  for (let d = 1; d <= 3 && !right; d++) right = c + d < cols && sid[cell + d] >= 0;
+  for (let d = 1; d <= 2 && !above && r - d >= 0; d++) {
+    for (let e = -1; e <= 1 && !above; e++) above = c + e >= 0 && c + e < cols && sid[cell - d * cols + e] >= 0;
+  }
+  return left && right && above;
 }
 /* Mend the little holes in the roses: a cell showing something behind a rose (or nothing) while
    that same rose is on both sides of it, or on three sides, gets the rose instead. */

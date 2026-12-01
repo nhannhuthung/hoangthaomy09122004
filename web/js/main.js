@@ -1,7 +1,8 @@
 "use strict";
 /* Starting it, the controls, and the animation loop.
-   "tap to open" starts the bouquet and the music; after that a tap pauses and resumes, and a sideways drag
-   (or swipe) turns the bouquet round - let go mid-swipe and it spins on, slows down and comes back to face you.
+   "tap to open" starts the bouquet and the music; after that a tap on a rose makes it sparkle and drop a petal,
+   a tap anywhere else pauses and resumes, and a sideways drag (or swipe) turns the bouquet round - let go mid-swipe
+   and it spins on, slows down and comes back to face you. On a phone, a shake makes petals fall.
    On a keyboard: Space pause, R replay, M mute, the left and right arrows spin it.
    To look at one moment, add "?t=12.5" to the page's address (it shows that moment, paused).
    To see another day's note, add "?date=2026-12-25" (both together: "?date=2026-12-25&t=40"). */
@@ -18,6 +19,9 @@ function open() {                       // tap to open: the bouquet starts growi
   state.started = true; state.t = 0; openButton.hidden = true; canvas.style.cursor = "grab";
   playMusic(true);
   try { if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {}); } catch (e) { /* not allowed */ }
+  try {                                 // an iPhone asks before it lets a page feel it being shaken (it must be asked on a tap)
+    if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function") DeviceMotionEvent.requestPermission().catch(() => {});
+  } catch (e) { /* not allowed */ }
 }
 function replay() { state.t = 0; playMusic(true); }
 
@@ -67,10 +71,26 @@ function stepTurn(dt) {                 // let go: spin on and slow down; once s
   if (userTurn.settling && Math.abs(off) < 2e-3 && Math.abs(userTurn.speed) < 1e-2) { userTurn.angle = 0; userTurn.speed = 0; }
 }
 
+/* Shaking the phone: petals fall (once in a while, however long the shake). */
+const shake = { last: -1e9, prev: null };
+window.addEventListener("devicemotion", (e) => {
+  if (!state.started) return;
+  const a = e.acceleration, g = e.accelerationIncludingGravity;
+  let hard = false;
+  if (a && a.x != null) hard = Math.hypot(a.x, a.y, a.z) > 15;              // how hard it moves (gravity taken out)
+  else if (g && g.x != null) {                                              // (no such reading: how sharply it changes)
+    if (shake.prev) hard = Math.hypot(g.x - shake.prev[0], g.y - shake.prev[1], g.z - shake.prev[2]) > 20;
+    shake.prev = [g.x, g.y, g.z];
+  }
+  if (hard && e.timeStamp - shake.last > 900) { shake.last = e.timeStamp; shakeBouquet(); }
+});
+
 openButton.addEventListener("click", open);
-canvas.addEventListener("click", () => {
+canvas.addEventListener("click", (e) => {
   if (drag.skipClick) { drag.skipClick = false; return; }
-  if (state.started) setPaused(!state.paused); else open();
+  if (!state.started) { open(); return; }
+  const rose = roseAt(e.clientX, e.clientY);
+  if (rose >= 0) tapRose(rose); else setPaused(!state.paused);
 });
 soundButton.addEventListener("click", (e) => { e.stopPropagation(); toggleMute(); });
 window.addEventListener("keydown", (e) => {
@@ -90,7 +110,7 @@ function tick(now) {
   const dt = Math.min((now - (state.last || now)) / 1000, 0.1);
   state.last = now;
   if (!state.started) { state.sky += dt; draw(state.sky, true); }
-  else { if (!state.paused) state.t += dt; stepTurn(dt); draw(state.t, false); }
+  else { if (!state.paused) state.t += dt; stepTurn(dt); touchTick(dt); draw(state.t, false); }
   requestAnimationFrame(tick);
 }
 async function boot() {

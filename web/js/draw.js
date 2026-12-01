@@ -36,7 +36,7 @@ function drawBouquet(g) {               // one colour at a time
   }
 }
 function draw(t, idle) {
-  const { dpr, cw, ch, ox, oy, rows, cols } = view;
+  const { dpr, cw, ch, ox, oy, rows, cols } = view, review = reviewColours();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = "#000"; ctx.fillRect(0, 0, view.W, view.H);
   ctx.font = `${view.font}px ${MONO}`; ctx.textAlign = "left"; ctx.textBaseline = "top";
@@ -56,11 +56,19 @@ function draw(t, idle) {
   glow();
   if (!idle && SHOW_STATS) drawStats(t, f.stats);
   if (!idle) drawHint(t);
+  if (review) drawReview(review);
 }
-const HINT = matchMedia("(pointer: coarse)").matches ? "<  swipe to spin  >" : "<  drag to spin  >";
-function drawHint(t) {                  // "drag to spin", fading in and out at the top - until she has turned it once
+function drawReview({ days, a, b, f }) { // TEMPORARY: which day of the colour cycle is showing (COLOR_REVIEW in settings.js)
+  const day = new Date(Date.UTC(FIRST_YEAR, BIRTHDAY[0] - 1, BIRTHDAY[1] + Math.floor(days)));
+  const label = `colour review: ${day.toUTCString().slice(5, 11)}  ${a + 1} -> ${b + 1}  ${Math.round(f * 100)}%`;
+  ctx.font = `${view.stat}px ${MONO}`; ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillStyle = TIMER_INK;
+  ctx.fillText(label, view.W - view.padR, view.H - view.padB - 8);
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+}
+const HINT = matchMedia("(pointer: coarse)").matches ? "tap a rose  ·  < swipe >  ·  shake" : "tap a rose  ·  < drag to spin >";
+function drawHint(t) {                  // what she can do, fading in and out at the top - until she has done one of them
   const [t0, t1] = T_HINT;
-  if (userTurn.used || t < t0 || t > t1) return;
+  if (userTurn.used || TOUCH.used || t < t0 || t > t1) return;
   const a = Math.min(1, (t - t0) / 0.8, (t1 - t) / 0.8);
   ctx.font = `${view.stat}px ${MONO}`; ctx.textAlign = "center"; ctx.textBaseline = "top";
   ctx.globalAlpha = 0.85 * a; ctx.fillStyle = "rgb(201,155,255)";

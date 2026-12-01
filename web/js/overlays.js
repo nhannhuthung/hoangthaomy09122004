@@ -21,6 +21,10 @@ function sprites(t, g, aspect, view, withBouquet) {
       const p = project(x, y, z, view, fitB);
       if (p.ok) addStar(cs, p.r, p.c, 0, clamp(0.45 + 0.65 * size, 0, 1), glint ? MAT.glint : MAT.gold, p.z, k);
     });
+    touchSparks((x, y, z, size, glint) => {                 // (the sparks from a rose she tapped - kept in front of the petals)
+      const p = project(x, y, z, SKY_VIEW, fitB);
+      if (p.ok) addStar(cs, p.r, p.c, 0, clamp(0.45 + 0.65 * size, 0, 1), glint ? MAT.glint : MAT.gold, p.z - 0.6, k);
+    });
     sparks = onePerCell(g, cs, (cell, i) => cs.z[i] < zbuf[cell] + 0.3);
     const list = [];                                        // a bright * trailing glitter, now and then flashing rays
     for (let j = 0; j < 6; j++) pens(t - 0.035 * j, (x, y, z, b) => list.push([x, y, z, b * (1 - j / 6), j === 0]));
@@ -35,13 +39,15 @@ function sprites(t, g, aspect, view, withBouquet) {
       } else candPush(cd, p.r, p.c, b > 0.45 ? "+" : ".", colourOf(MAT.glint, b), b, p.z);
     });
     drawing = onePerCell(g, cd, (cell, i) => cd.z[i] < zbuf[cell] + 0.2);
-    falling(t, (x, y, z, rose, pose, fade) => {
+    const petal = (x, y, z, rose, pose, fade) => {
       const p = project(x, y, z, SKY_VIEW, fitB);
       if (fade < 0.05 || !p.ok || p.z > zbuf[p.r * cols + p.c] + 0.02) return;
       nFalling++;
       const tint = colourOf(ROSE_MAT[rose], 0.3 + 0.6 * fade);
       FALL_POSES[pose].forEach((ch, dc) => { if (ch) loose.push([p.fx - 0.5 + dc, p.fy - 0.5, ch, tint]); });
-    });
+    };
+    falling(t, petal);
+    touchPetals(petal);                                     // (the petals she knocked loose)
   }
   const taken = g.taken;
   taken.fill(0);
