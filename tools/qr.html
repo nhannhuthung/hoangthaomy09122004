@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code for the bouquet</title>
+<!--
+  Make a QR code for the site, styled your way, and download it as PNG (to print or send) or SVG (any size).
+  Open this file in a browser - it works offline. The code holds the link itself, so it never expires.
+  Settings can also go in the address, e.g. qr.html?dots=dots&corners=circle&centre=rose
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0b0a10; color: #e9e2f2; font: 14px/1.45 system-ui, "Segoe UI", sans-serif;
+         display: flex; flex-wrap: wrap; gap: 36px; justify-content: center; align-items: flex-start; padding: 36px 20px; }
+  h1 { grid-column: 1 / -1; margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  form { display: grid; grid-template-columns: auto 1fr; gap: 11px 14px; align-items: center; width: min(400px, 100%); }
+  label { color: #b9aec9; }
+  input[type="text"], input[type="url"], select { width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid #3a3150;
+         background: #17141f; color: inherit; font: inherit; }
+  input[type="color"] { width: 46px; height: 32px; padding: 2px; border: 1px solid #3a3150; border-radius: 8px; background: #17141f; vertical-align: middle; }
+  .row { display: flex; align-items: center; gap: 8px; color: #8e83a0; }
+  .side { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  #preview svg { display: block; width: min(440px, 86vw); height: auto; filter: drop-shadow(0 10px 30px rgba(172, 64, 224, 0.25)); }
+  #info { margin: 0; color: #8e83a0; text-align: center; max-width: 440px; }
+  #info.warn { color: #ffb36b; }
+  .buttons { display: flex; gap: 10px; }
+  button { padding: 9px 18px; border-radius: 999px; border: 1px solid #ac40e0; background: #2a1638; color: #f3e8fb; font: inherit; cursor: pointer; }
+  button:hover { background: #3a1d4f; }
+  body.bare { display: block; padding: 0; background: transparent; }
+  body.bare form, body.bare #info, body.bare .buttons { display: none; }
+  body.bare #preview svg { width: 100vw; height: 100vh; filter: none; }
+</style>
+</head>
+<body>
+<form id="form" autocomplete="off">
+  <h1>QR code for the bouquet</h1>
+  <label for="text">Link</label>
+  <input id="text" type="url" value="https://nhannhuthung.github.io/hoangthaomy09122004/">
+  <label for="colour1">Dots</label>
+  <span class="row"><input id="colour1" type="color" value="#5b1a8f"> shading to <input id="colour2" type="color" value="#b0174f"></span>
+  <label for="eyes">Corner squares</label>
+  <span class="row"><input id="eyes" type="color" value="#4a148c"></span>
+  <label for="background">Background</label>
+  <span class="row"><input id="background" type="color" value="#fff8fb"></span>
+  <label for="dots">Dot shape</label>
+  <select id="dots"><option value="rounded">rounded, joined up</option><option value="dots">round dots</option><option value="square">squares</option></select>
+  <label for="corners">Corner shape</label>
+  <select id="corners"><option value="rounded">rounded</option><option value="circle">circles</option><option value="square">square</option></select>
+  <label for="centre">In the middle</label>
+  <select id="centre"><option value="heart">a heart</option><option value="rose">a rose 🌹</option><option value="text">letters</option><option value="none">nothing (a smaller code)</option></select>
+  <label for="centreText">Letters</label>
+  <input id="centreText" type="text" maxlength="4" value="&lt;3" placeholder="up to 4, e.g. HTM">
+  <label for="caption">Words under it</label>
+  <input id="caption" type="text" maxlength="40" placeholder="e.g. for you">
+  <label for="png">PNG width</label>
+  <select id="png"><option value="1024">1024 px</option><option value="2048" selected>2048 px (good for printing)</option><option value="4096">4096 px</option></select>
+</form>
+<div class="side">
+  <div id="preview"></div>
+  <p id="info"></p>
+  <div class="buttons"><button id="savePng" type="button">Download PNG</button><button id="saveSvg" type="button">Download SVG</button></div>
+</div>
+<script src="qr.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const FIELDS = ["text", "colour1", "colour2", "eyes", "background", "dots", "corners", "centre", "centreText", "caption", "png"];
+const params = new URLSearchParams(location.search);
+FIELDS.forEach((id) => { if (params.has(id)) $(id).value = params.get(id); });
+if (params.has("bare")) document.body.classList.add("bare");   // just the code, filling the window
+
+let picture = null;
+function options() {
+  const o = {};
+  FIELDS.forEach((id) => { o[id] = $(id).value; });
+  o.text = o.text.trim();
+  return o;
+}
+function update() {
+  const o = options();
+  $("centreText").disabled = o.centre !== "text";
+  try {
+    picture = QR.draw(o);
+  } catch (e) {
+    $("info").textContent = e.message;
+    $("info").className = "warn";
+    return;
+  }
+  $("preview").innerHTML = picture.svg;
+  // phones need dark dots on a light background, and enough difference between them
+  const darkest = [o.colour1, o.colour2, o.eyes].reduce((a, b) => (QR.contrast(a, o.background) < QR.contrast(b, o.background) ? a : b));
+  const weak = QR.contrast(darkest, o.background);
+  let warn = "";
+  if ([o.colour1, o.colour2, o.eyes].some((c) => QR.lighter(c, o.background))) warn = "The dots are lighter than the background - many phones can't read that. Swap them round.";
+  else if (weak < 4) warn = `The colours are too close (contrast ${weak.toFixed(1)}, aim for 4.5+) - some phones may not read it. Darken the dots or lighten the background.`;
+  $("info").className = warn ? "warn" : "";
+  $("info").textContent = warn || `${picture.size} × ${picture.size} squares. Scan it with your phone to check before you print it.`;
+}
+function save(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("form").addEventListener("input", update);
+$("form").addEventListener("submit", (e) => e.preventDefault());
+$("saveSvg").addEventListener("click", () => picture && save(new Blob([picture.svg], { type: "image/svg+xml" }), "bouquet-qr.svg"));
+$("savePng").addEventListener("click", async () => {
+  if (!picture) return;
+  const canvas = await QR.toCanvas(picture, +$("png").value);
+  canvas.toBlob((blob) => save(blob, "bouquet-qr.png"), "image/png");
+});
+update();
+</script>
+</body>
+</html>
