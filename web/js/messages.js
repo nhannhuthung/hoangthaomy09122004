@@ -20,8 +20,8 @@
    are ignored. To see another day's note, add "?date=2026-12-25" to the page's address.
 
    Put [ ] around words to give them the day's effect, like "[Merry Christmas!] | hope you ...": a party on
-   her birthday, fairy lights and snow at Christmas, gold and fireworks at New Year, pink on the Women's Days
-   (which day gets which: NOTE_EFFECTS in settings.js). The brackets themselves don't show. */
+   her birthday, fairy lights and snow at Christmas, gold and fireworks at New Year, pink on the Women's Days,
+   chalk on Teacher's Day (which day gets which: NOTE_EFFECTS in settings.js). The brackets themselves don't show. */
 
 const MESSAGES = `
 1. it's nice to see you chase your goals. just don't forget to take care of yourself, too.
@@ -756,6 +756,25 @@ const MESSAGES = `
 730. life isn't happening to you, it's happening for you. your challenges are there to trigger your growth.
 731. everything becomes extraordinary when you feel gratitude for every little thing that happens to you.
 732. the path ahead may be uncertain, but so were the steps that brought you here.
+733. i don't ask or want you to be tough. you're not tough, you are strong and resilient.
+734. you can never lose if the goal is to experience.
+735. you don't have to rush to become a better version of yourself, to collect all unfinished pieces of your life. there are some days you just need to slow down and enjoy the moment you are in.
+736. if today you just want to eat good, sleep well, sit still and do nothing, then just let it be.
+737. if you fall, i'll pick you up. if not, i'll lay down with you.
+738. it has always been hard, but you have always been brave. and that's why you've gotten this far.
+739. some days you move forward, other days you slow down to catch your breath. they are both progress.
+740. you don't have to try to force an answer out of something that needs more time.
+741. let yourself fall, the person who you will become will hold you in the arms.
+742. there is no shame in emotion. even the earth cries so its flowers can grow.
+743. if today is not as you expected, then tomorrow is a new day with no mistakes in it yet and there are so many fantastic things waiting to be written by you.
+744. all the pain you suffer and all the tears you wipe off silently are not the evidence of weakness, they are proofs that you have hopes, you have dreams and you have courage to go for it.
+745. remember this is your first time on earth so you might feel overwhelmed and lost. it's okay to be like it. everything is going to be okay, take your time.
+746. i hope you never spend so much of your life trying to be understood that you forget to understand yourself.
+747. i hope you become someone your younger self would feel safe with.
+748. i hope you never become a stranger to the softer version of yourself because the world was unkind to you.
+749. i hope you never feel embarrassed about how deeply you care.
+750. i hope you learn to appreciate life while it is happening, not only when it becomes a memory.
+751. i hope, when life eventually asks you to let go of everything, you can say that you were here. not merely existing, not constantly waiting for something better, but truly here. loving people, making mistakes, witnessing beauty, and allowing yourself to be human.
 
 
 
@@ -764,6 +783,8 @@ const MESSAGES = `
 [Happy International Women's Day, gorgeous.] | be the brightest blooming flower today. | <3 (March 8th)
 
 [Happy Vietnamese Women's Day, princess.] | you look pretty as always. | <3 (October 20th)
+
+[Happy Vietnamese Teacher's Day!] | thank you for training and teaching new generations and preparing them for life. | <3 (November 20th)
 
 [Christmas Eve] today! | Santa is checking his list one last time tonight. don't worry, you're definitely on the nice one. also keep yourself warm. (December 24th)
 
@@ -828,9 +849,15 @@ const yearSeed = (year) => mix32(Math.imul(year, 0x9e3779b1) ^ 0x2545f491);   //
 const rank = (year, id) => mix32((yearSeed(year) + Math.imul(id, 0x27d4eb2f)) >>> 0);
 
 const FIRST_YEAR = 2026;                // her first year with the bouquet: from her birthday in 2026
-// the days before that birthday (until Dec 8, 2026) use the messages the site had then, #1-#592 - so adding
-// messages doesn't change those days either
+// the days before that birthday (until Dec 8, 2026) use the messages the site had then, #1-#592, and the special
+// days it had then - so adding messages or special days doesn't change those days either
 const BEFORE_FIRST_YEAR = 592;
+const BEFORE_FIRST_YEAR_DAYS = ["12-9", "12-24", "12-25", "12-31", "1-1", "3-8", "10-20"];
+function datedIn(year, notes) {         // the dated messages that count in that year of hers
+  if (year >= FIRST_YEAR) return notes.dated;
+  return notes.datedBefore || (notes.datedBefore =
+    Object.fromEntries(Object.entries(notes.dated).filter(([key]) => BEFORE_FIRST_YEAR_DAYS.includes(key))));
+}
 const herYear = (y, m, d) => (m > BIRTHDAY[0] || (m === BIRTHDAY[0] && d >= BIRTHDAY[1]) ? y : y - 1);   // the year of hers that day is in, by the birthday it began on
 
 /* Which messages there were on each birthday. Each birthday's list is looked up once on GitHub - this file as it
@@ -884,7 +911,7 @@ function yearPlan(year, notes) {        // that year's messages in their order, 
   const plans = notes.plans || (notes.plans = {});
   if (plans[year]) return plans[year];
   const [bm, bd] = BIRTHDAY, start = dayNumber(year, bm, bd);
-  const days = numberedDays(start + 1, dayNumber(year + 1, bm, bd), notes.dated);
+  const days = numberedDays(start + 1, dayNumber(year + 1, bm, bd), datedIn(year, notes));
   const last = year > FIRST_YEAR ? yearPlan(year - 1, notes) : null;
   const known = POOLS[year];            // the messages there were on her birthday (not known yet: all of them)
   let pool = notes.daily.filter((msg) => (year < FIRST_YEAR ? msg.id <= BEFORE_FIRST_YEAR : !known || known.has(msg.id)));
@@ -897,9 +924,9 @@ function yearPlan(year, notes) {        // that year's messages in their order, 
   return (plans[year] = { order, shown: new Set(order.map((msg) => msg.id)), waited });
 }
 function noteFor(y, m, d, notes = NOTES) { // the note for that day: { lines, marks }
-  const { dated } = notes;
+  const year = herYear(y, m, d), dated = datedIn(year, notes);
   if (dated[dayKey(m, d)]) return dated[dayKey(m, d)];   // her birthday, the holidays
-  const year = herYear(y, m, d), start = dayNumber(year, BIRTHDAY[0], BIRTHDAY[1]);
+  const start = dayNumber(year, BIRTHDAY[0], BIRTHDAY[1]);
   const k = numberedDays(start + 1, dayNumber(y, m, d), dated);   // the days before this one that had a numbered message
   const { order } = yearPlan(year, notes);
   return order[k % order.length].note;   // (more days than messages: they'd start over)

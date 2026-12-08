@@ -5,12 +5,15 @@
               twinkle away, and full blooms that open wide and fade where they are
    santa      Christmas: Santa in his sleigh with two reindeer, flying across the sky on a different path each time
    lanterns   the Women's Days: glowing paper lanterns floating slowly up the sky, swaying, their flames flickering
+   fullmarks  Teacher's Day: glowing red "10"s and "A+"s ("hoa điểm 10"), circled in red pen, floating slowly up the
+              sky like the lanterns - and golden shooting stars streaking across, leaving sparkles behind
    All of it is behind the bouquet, except Santa, who flies in front of it. Everything is worked out from the clock,
    so pausing or replaying keeps it in step. Positions are in pixels; box is where the bouquet is; put(x, y, char,
-   colour, alpha, size, solid) draws one character there, size times the bouquet's letters (solid: on a dark patch
-   that hides what is behind it); put.glow(x, y, radius, "#rrggbb", alpha) a soft light. */
+   colour, alpha, size, solid, turn) draws one character there, size times the bouquet's letters (solid: on a dark
+   patch that hides what is behind it; turn: tilted by that angle); put.glow(x, y, radius, "#rrggbb", alpha) a soft light. */
 
 const BACKDROP = DAY_BACKDROPS[TODAY_KEY] || null;
+const VISIT_SEED = Math.floor(Math.random() * 1e6);    // for a different sky every time the page is opened
 function backdrop(t, W, H, px, box, front, put) {
   if (!BACKDROP || t < T_BACKDROP) return;
   const T = (t - T_BACKDROP) * FX_PACE;
@@ -18,6 +21,7 @@ function backdrop(t, W, H, px, box, front, put) {
   if (BACKDROP === "confetti") confetti(T, W, H, px, put);
   else if (BACKDROP === "fireworks") fireworks(T, W, H, px, box, put);
   else if (BACKDROP === "lanterns") lanterns(T, W, H, px, put);
+  else if (BACKDROP === "fullmarks") { fullMarks(T, W, H, px, put); shootingStars(T, W, H, px, put); }
 }
 function openSky(W, H, box, u, v) {     // a point in the open sky round the bouquet - beside it or above it - for u, v in 0..1
   const left = Math.max(0, box.x0), right = Math.max(0, W - box.x1), above = Math.max(0, box.y0);
@@ -170,15 +174,14 @@ function santa(T, W, H, px, put) {
 /* ---------------------------------------------------------------- Women's Days: floating lanterns */
 const LANTERN = [" .--. ", "|    |", "|    |", " \\__/ "];   // a paper sky lantern, its flame showing at the opening below
 const LANTERN_COLOURS = ["#ff9f43", "#ffb37a", "#ff7b5c", "#ffd27a", "#ff8fab", "#ffa8c5"];
-const LANTERN_SEED = Math.floor(Math.random() * 1e6);  // a different sky every time the page is opened
 function lanterns(T, W, H, px, put) {
   const n = clamp(Math.round(W / 55), 10, 22);
   for (let k = 0; k < n; k++) {
-    const r = (j) => fxRand(k + LANTERN_SEED, 160 + j), depth = r(0);                   // depth: 0 far away .. 1 near
+    const r = (j) => fxRand(k + VISIT_SEED, 160 + j), depth = r(0);                     // depth: 0 far away .. 1 near
     const size = 1.0 + 1.0 * depth, s = size * px, adv = 0.6 * s, period = 15 + 9 * (1 - depth);   // the far ones smaller, slower
     const since = T - 7 * r(1);                    // they set off at different times, then keep coming round
     if (since < 0) continue;
-    const round = Math.floor(since / period), u = (since % period) / period, seed = k * 313 + round + LANTERN_SEED;
+    const round = Math.floor(since / period), u = (since % period) / period, seed = k * 313 + round + VISIT_SEED;
     const x = (0.05 + 0.9 * fxRand(seed, 165)) * W + Math.sin(T * (0.35 + 0.3 * r(2)) + TAU * r(3)) * 2.5 * adv;   // swaying
     const y = H + 4 * s - u * (H + 9 * s);         // from under the bottom of the window up past the top
     const fade = smooth(u / 0.06) * smooth((1 - u) / 0.3) * (0.5 + 0.5 * depth);       // fading as it goes higher
@@ -189,5 +192,62 @@ function lanterns(T, W, H, px, put) {
       for (let i = 0; i < line.length; i++) if (line[i] !== " ") put(x + (i - 2.5) * adv, y + (row - 1.5) * s, line[i], colour, fade, size);
     });
     put(x, y + 2.3 * s, flicker > 0.9 ? "*" : "+", "#ffe680", fade * flicker, 0.8 * size);   // its flame
+  }
+}
+
+/* ---------------------------------------------------------------- Teacher's Day: full marks and shooting stars */
+// full marks circled in red pen - "10" twice as often as "A+" (written with an O: the font's zero has a slash through it)
+const MARKS = [[" .--.", "( 1O )", " '--'"], [" .--.", "( 1O )", " '--'"], [" .--.", "( A+ )", " '--'"]];
+const MARK_INK = [["#ff3b4e", "#ff8a94"], ["#ff4a3d", "#ff9a8a"], ["#ff3d6e", "#ff8fb0"], ["#ff5a5a", "#ffa0a0"]];   // red pen: [circle, writing]
+function fullMarks(T, W, H, px, put) {   // glowing red "10"s and "A+"s, circled in red pen, floating up like the lanterns
+  const n = clamp(Math.round(W / 75), 7, 16);
+  for (let k = 0; k < n; k++) {
+    const r = (j) => fxRand(k + VISIT_SEED, 500 + j), depth = r(0);                     // depth: 0 far away .. 1 near
+    const size = 1.1 + 1.1 * depth, s = size * px, adv = 0.6 * s, period = 16 + 8 * (1 - depth);   // the far ones smaller, slower
+    const since = T - 6 * r(1);                    // they set off at different times, then keep coming round
+    if (since < 0) continue;
+    const round = Math.floor(since / period), u = (since % period) / period, seed = k * 271 + round + VISIT_SEED;
+    const x = (0.05 + 0.9 * fxRand(seed, 505)) * W + Math.sin(T * (0.35 + 0.3 * r(2)) + TAU * r(3)) * 1.5 * s;   // swaying
+    const y = H + 3 * s - u * (H + 6 * s);          // from under the bottom of the window up past the top
+    const fade = smooth(u / 0.06) * smooth((1 - u) / 0.3) * (0.55 + 0.45 * depth);       // fading as it goes higher
+    const [ring, ink] = MARK_INK[Math.floor(fxRand(seed, 506) * MARK_INK.length)];
+    const art = MARKS[Math.floor(fxRand(seed, 507) * MARKS.length)], pulse = 0.85 + 0.15 * Math.sin(T * 2.2 + 5 * k);
+    put.glow(x, y, 3 * s, ring, 0.45 * fade * pulse);                                     // glowing softly
+    art.forEach((line, row) => {
+      for (let i = 0; i < line.length; i++) {
+        if (line[i] !== " ") put(x + (i - 2.5) * adv, y + (row - 1) * s, line[i], /[0-9A-Z+]/.test(line[i]) ? ink : ring, fade, size);
+      }
+    });
+  }
+}
+
+function shootingStars(T, W, H, px, put) {   // golden stars streaking down across the sky, now and then a big one
+  const every = 1.7, last = Math.floor(T / every);
+  for (let b = Math.max(0, last - 2); b <= last; b++) {
+    const q = (j) => fxRand(b + VISIT_SEED, 600 + j), tb = T - b * every - 0.8 * q(0);
+    const big = q(1) < 0.18, dur = big ? 1.6 : 0.9 + 0.5 * q(2), sparkles = big ? 8 : 4;
+    if (tb < 0 || tb > dur + 1.2) continue;
+    const ltr = q(3) < 0.5, ang = 0.25 + 0.35 * q(4), dx = Math.cos(ang) * (ltr ? 1 : -1), dy = Math.sin(ang);
+    const dist = (big ? 0.6 : 0.35 + 0.2 * q(5)) * W;
+    const x0 = (ltr ? -0.1 + 0.7 * q(6) : 0.4 + 0.7 * q(6)) * W, y0 = (0.02 + 0.35 * q(7)) * H;
+    const size = big ? 1.6 : 1.1 + 0.3 * q(8), s = size * px, heading = Math.atan2(dy, dx);
+    if (tb <= dur) {
+      const p = tb / dur, hx = x0 + dx * dist * p, hy = y0 + dy * dist * p;
+      const life = clamp(tb / 0.12, 0, 1) * clamp((dur - tb) / 0.35, 0, 1);   // flares up, burns out
+      const tail = big ? 30 : 18;
+      for (let j = tail; j >= 1; j--) {              // the glowing tail, thinning out behind it
+        const f = 1 - j / (tail + 1), back = j * 0.25 * s;
+        put(hx - dx * back, hy - dy * back, "-", j < 5 ? "#fff6d8" : "#ffd27a", life * f * f, size * (0.6 + 0.4 * f), false, heading);
+      }
+      put.glow(hx, hy, (big ? 3 : 2) * s, "#ffe7a3", 0.6 * life);
+      put(hx, hy, "*", "#fffbe8", life, 1.2 * size);
+    }
+    for (let i = 0; i < sparkles; i++) {             // sparkles left along the way, twinkling out
+      const at = (i + 0.5) / sparkles, age = tb - at * dur, r = (j) => fxRand(b * 17 + i + VISIT_SEED, 610 + j);
+      if (age < 0 || age > 1.2) continue;
+      const twinkle = fxRand(b * 31 + i, Math.floor(T * 10)) < 0.3 ? 0.25 : 1;
+      put(x0 + dx * dist * at + (r(0) - 0.5) * 2 * s, y0 + dy * dist * at + (r(1) - 0.5) * 2 * s, r(2) < 0.5 ? "+" : ".",
+        "#ffe9a8", 0.8 * (1 - age / 1.2) * twinkle, 0.9 * size);
+    }
   }
 }

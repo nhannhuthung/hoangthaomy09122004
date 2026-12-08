@@ -102,7 +102,7 @@ function drawBackdrop(t, g, note, front) {   // the special day's background - b
     if (!front && g.char[r * cols + c]) return 0;
     return clear && r >= clear[0] && r < clear[1] && c >= clear[2] && c < clear[3] ? 0.2 : 1;
   };
-  const put = (x, y, chr, colour, alpha, scale, solid) => {
+  const put = (x, y, chr, colour, alpha, scale, solid, turn) => {
     if (alpha < 0.03 || x < -20 || x > W + 20 || y < -20 || y > H + 20) return;
     alpha *= where(x, y);
     if (alpha < 0.03) return;
@@ -111,7 +111,9 @@ function drawBackdrop(t, g, note, front) {   // the special day's background - b
       const w = 0.6 * font * scale, h = font * scale;
       ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.fillRect(x - w / 2 - 0.5, y - h / 2 - 0.5, w + 1, h + 1);
     }
-    ctx.globalAlpha = alpha; ctx.fillStyle = colour; ctx.fillText(chr, x, y);
+    ctx.globalAlpha = alpha; ctx.fillStyle = colour;
+    if (turn) { ctx.save(); ctx.translate(x, y); ctx.rotate(turn); ctx.fillText(chr, 0, 0); ctx.restore(); }   // tilted
+    else ctx.fillText(chr, x, y);
   };
   put.glow = (x, y, radius, hex, alpha) => {             // a soft light round x, y, fading out ("#rrggbb")
     alpha *= Math.max(0.3, where(x, y));

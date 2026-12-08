@@ -4,6 +4,7 @@
    christmas  red and green letters twinkling like fairy lights, and snow drifting down
    newyear    letters all one colour, slowly turning from red to yellow and back, and red and gold fireworks either side
    pink       the Women's Days: pink letters glowing softly, and little hearts floating up
+   chalk      Teacher's Day: hand-written chalk letters, a little smudged, and chalk dust drifting off them
    It all follows the clock, so a paused or replayed note looks the same; with "reduce motion" switched on
    (as the rest of the bouquet does) it all goes calmer: half as fast. */
 
@@ -24,6 +25,16 @@ function fxLetter(fx, letter, x, y, k, t, px) {   // one [marked] letter at x, y
   } else if (fx === "newyear") {        // all one colour: red for a while, slowly turning yellow, a while, slowly back
     const tri = 1 - Math.abs(2 * pmod(T / 8, 1) - 1);   // 0 .. 1 .. 0 every 8 s
     ctx.fillStyle = mixRgb([235, 40, 40], [255, 210, 40], smooth((tri - 0.25) / 0.5));
+  } else if (fx === "chalk") {          // chalk on a blackboard: off-white, hand-written (not quite in line), a faint
+    const a = ctx.globalAlpha, grain = fxRand(k, Math.floor(T * 6));   // smudge where the chalk dragged, the dust shimmering
+    x += (fxRand(k, 61) - 0.5) * 0.08 * px; y += (fxRand(k, 62) - 0.5) * 0.1 * px;
+    ctx.fillStyle = "rgb(214,208,182)";
+    ctx.globalAlpha = a * 0.45;
+    ctx.fillText(letter, x + (0.05 + 0.07 * fxRand(k, 63)) * px, y + (0.04 + 0.05 * fxRand(k, 64)) * px);
+    ctx.globalAlpha = a * 0.25;
+    ctx.fillText(letter, x - (0.04 + 0.05 * fxRand(k, 65)) * px, y - 0.04 * px);
+    ctx.globalAlpha = a * (0.72 + 0.28 * grain);
+    ctx.fillStyle = mixRgb([240, 232, 196], [255, 251, 230], 0.6 * grain);
   } else {                              // pink, glowing softly and swaying a little
     ctx.fillStyle = mixRgb([255, 105, 170], [255, 205, 228], 0.5 * (0.5 + 0.5 * Math.sin(T * 2.2 - k * 0.35)));
     y += Math.sin(T * 1.6 + k * 0.5) * 0.06 * px;
@@ -71,6 +82,11 @@ function fxAround(fx, box, age, px, adv) { // what flies round the [marked] word
           FIREWORK[b % FIREWORK.length], (1 - p) ** 1.5);
       }
     }
+  } else if (fx === "chalk") {          // chalk dust coming off the words, drifting down a little way
+    drift(36, 2.4, 1.6, 60, (j, p, local) => put(j % 3 ? "." : ",",
+      box.x0 + fxRand(j, 62) * (box.x1 - box.x0) + Math.sin(local * 1.2 + j) * 0.3 * adv,
+      box.y0 + fxRand(j, 63) * (box.y1 - box.y0) + 0.4 * row + p * 1.6 * row,
+      "rgb(236,230,200)", 0.85 * (1 - p) * Math.min(1, 6 * p)));
   } else {                              // little hearts floating up
     drift(10, 3.5, 2, 50, (j, p, local) => put("<3", x0 + fxRand(j, 52) * w + Math.sin(local * 1.5 + j) * 0.5 * adv,
       bottom - p * (bottom - top), `rgb(255,${Math.round(110 + 70 * fxRand(j, 53))},180)`, 0.85 * Math.sin(Math.PI * p)));
