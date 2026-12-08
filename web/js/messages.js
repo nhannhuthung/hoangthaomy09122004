@@ -775,6 +775,7 @@ const MESSAGES = `
 749. i hope you never feel embarrassed about how deeply you care.
 750. i hope you learn to appreciate life while it is happening, not only when it becomes a memory.
 751. i hope, when life eventually asks you to let go of everything, you can say that you were here. not merely existing, not constantly waiting for something better, but truly here. loving people, making mistakes, witnessing beauty, and allowing yourself to be human.
+752. how pretty you are when yourself keeps striving, step by step, becoming a version that you want to be.
 
 
 
