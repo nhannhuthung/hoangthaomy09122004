@@ -764,7 +764,7 @@ const MESSAGES = `
 738. it has always been hard, but you have always been brave. and that's why you've gotten this far.
 739. some days you move forward, other days you slow down to catch your breath. they are both progress.
 740. you don't have to try to force an answer out of something that needs more time.
-741. let yourself fall, the person who you will become will hold you in the arms.
+741. let yourself fall if you must, the person who you are becoming will catch you and hold you in the arms.
 742. there is no shame in emotion. even the earth cries so its flowers can grow.
 743. if today is not as you expected, then tomorrow is a new day with no mistakes in it yet and there are so many fantastic things waiting to be written by you.
 744. all the pain you suffer and all the tears you wipe off silently are not the evidence of weakness, they are proofs that you have hopes, you have dreams and you have courage to go for it.
@@ -776,14 +776,19 @@ const MESSAGES = `
 750. i hope you learn to appreciate life while it is happening, not only when it becomes a memory.
 751. i hope, when life eventually asks you to let go of everything, you can say that you were here. not merely existing, not constantly waiting for something better, but truly here. loving people, making mistakes, witnessing beauty, and allowing yourself to be human.
 752. how pretty you are when yourself keeps striving, step by step, becoming a version that you want to be.
+753. be your own therapist, not everyone can understand you.
+754. taking care of yourself at your worst is the bravest thing you ever do.
+755. may your success be louder than your pains, doubts, and struggles. 
+756. i pray the life you're building is everything you once cried for.
+757. i hope you know how much of an incredible person you are. even if it doesn't always feel that way.
 
 
 
 [Chúc Mừng Sinh Nhật!] | Hoàng Thảo My | anh chúc em thật nhiều sức khỏe, chúc em luôn giữ được nụ cười trên môi, chúc em đi trên những con đường đầy hoa mà em chọn, và chúc mọi điều tốt lành đến với em | <3 (December 9th)
 
-[Happy International Women's Day, gorgeous.] | be the brightest blooming flower today. | <3 (March 8th)
+[Happy International Women's Day, gorgeous!] | be the brightest blooming flower today. | <3 (March 8th)
 
-[Happy Vietnamese Women's Day, princess.] | you look pretty as always. | <3 (October 20th)
+[Happy Vietnamese Women's Day, princess!] | you look pretty as always. | <3 (October 20th)
 
 [Happy Vietnamese Teacher's Day!] | thank you for training and teaching new generations and preparing them for life. | <3 (November 20th)
 
