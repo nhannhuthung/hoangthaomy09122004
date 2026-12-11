@@ -781,6 +781,33 @@ const MESSAGES = `
 755. may your success be louder than your pains, doubts, and struggles. 
 756. i pray the life you're building is everything you once cried for.
 757. i hope you know how much of an incredible person you are. even if it doesn't always feel that way.
+758. if you're making little you proud and giving older you memories then you are doing okay.
+759. getting things wrong is a really standard part of life, to get things right you have to get them wrong first.
+760. you have big dreams because you're capable of achieving them.
+761. there is nothing and no one worth holding yourself back for.
+762. you're someone worth celebrating, loving, believing in, and cheering for. 
+763. you don't have to be proud of where you are to be proud of yourself for making it where you're standing.
+764. everything heals. your heart and mind heals. your wounds heal. your happiness is always going to come back. bad times don't last.
+765. i hope you know how wonderful of a human you are. even if you don't always feel like it.
+766. you deserve to be loved in the seasons you shine and the seasons you silently struggle. even when you can't find the words, you deserve to be seen, heard, and understood.
+767. one day there will be no tears on your pillow. if there are, they are only tears of joy.
+768. the real you isn't your condition, the real you is the sum of everything you have experienced, the loss, the joy, sadness, heartbreak
+769. i don't completely know you, but i know that you are a good person with a soft heart and a kind soul.
+770. maybe you should stop overthinking and just trust the way life happens.
+771. you are you. you love yourself, even if no one loves you anymore.
+772. the purpose of the past can be condensed down to one thing: understanding what you couldn't see while you were living it. you can't change what you knew then, but you can take responsibility for what you know now.
+773. a function of a human being is to live, not to exist. you shouldn't waste your day just to prolong people around you. use your time and live your life. don't waste it.
+774. no one can't fully understand you. they are not supposed to. it's your vision.
+775. what you acknowledge is necessary, what you believe is more important, but who you decide to become is the most indispensable.
+776. remember the reasons why you started and don't forget why you keep moving forward. 
+777. build yourself to be a home for own you.
+778. please grow as you are, it would be a pleasure to get to know you, again.
+779. thank you for always being you.
+780. you don't need to turn everything you love into something productive for it to have a purpose to be loved.
+781. the little things you do every day are shaping the life you're going to be living tomorrow.
+782. the direction you thought your life would take isn't necessarily the direction you're meant to keep following.
+783. you're allowed to change your mind about who you are, even if other people still see the old version of you.
+784. sometimes you can go through the same situations over and over again until you finally decide you want to do things differently. please don't punish yourself for taking your time to figure it all out, and be sure to forgive yourself for the mistakes you made while you were growing.
 
 
 

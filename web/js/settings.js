@@ -27,7 +27,7 @@ const ROSE_COLORS = [
   ["#f48fb1", "#de3163", "#a8183f", "#cf2f86"],    // cerise
   ["#7aa3f3", "#87ceeb", "#2a6cc4", "#3fb6cf"],    // sky blue (periwinkle, sky blue, deeper blue, turquoise)
 ];
-const SHADE_DAYS = 7;            // days from one colour to the next (1: a new colour every day)
+const SHADE_DAYS = 2;            // days from one colour to the next (1: a new colour every day)
 // TEMPORARY, for reviewing the colours: each day of the cycle goes by in this many seconds, from her birthday on.
 // Set it back to 0 before you push!
 const COLOR_REVIEW = 0;
