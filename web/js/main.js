@@ -2,7 +2,8 @@
 /* Starting it, the controls, and the animation loop.
    "tap to open" starts the bouquet and the music; after that a tap on a rose makes it sparkle and drop a petal,
    a tap anywhere else pauses and resumes, and a sideways drag (or swipe) turns the bouquet round - let go mid-swipe
-   and it spins on, slows down and comes back to face you. On a phone, a shake makes petals fall.
+   and it spins on, slows down and comes back to face you; each whole turn changes the roses' colour. On a phone, a
+   shake makes petals fall.
    On a keyboard: Space pause, R replay, M mute, the left and right arrows spin it.
    To look at one moment, add "?t=12.5" to the page's address (it shows that moment, paused).
    To see another day's note, add "?date=2026-12-25" (both together: "?date=2026-12-25&t=40"). */
@@ -26,8 +27,12 @@ function open() {                       // tap to open: the bouquet starts growi
 function replay() { state.t = 0; playMusic(true); }
 
 /* Turning the bouquet by hand: a drag across the whole window turns it once round. Letting go while still moving
-   leaves it spinning; it slows down, and once slow it eases round to face you again (the nearest way). */
+   leaves it spinning; it slows down, and once slow it eases round to face you again (the nearest way).
+   Each whole turn changes the roses' colour: turned to the right, the next colour; to the left, the one before.
+   The colour changes halfway round, with the bouquet's back to her - from there it would go on round, not back -
+   so it has turned the new colour by the time it faces her again (looks.js remembers the colour). */
 const TURN_PER_WIDTH = TAU;
+const TURN_SLACK = 0.04;                // (just past halfway, so held right at halfway the colour doesn't flicker)
 const drag = { id: null, x0: 0, x: 0, t: 0, moved: false, skipClick: false };
 canvas.addEventListener("pointerdown", (e) => {
   drag.skipClick = false;
@@ -61,14 +66,26 @@ function endDrag(e) {
 canvas.addEventListener("pointerup", endDrag);
 canvas.addEventListener("pointercancel", endDrag);
 function spinBy(speed) { if (state.started) { userTurn.speed += speed; userTurn.settling = false; userTurn.used = true; } }
+function countTurns(atRest) {           // the whole turns round so far, each counted once it's half done
+  const u = userTurn, gone = u.angle / TAU;
+  let n = u.turns;
+  if (atRest) n = Math.round(gone);
+  else if (gone > n + 0.5 + TURN_SLACK) n = Math.round(gone - TURN_SLACK);
+  else if (gone < n - 0.5 - TURN_SLACK) n = Math.round(gone + TURN_SLACK);
+  if (n !== u.turns) { u.turns = n; turnColours(n); }
+}
 function stepTurn(dt) {                 // let go: spin on and slow down; once slow, ease round to face her
+  countTurns(false);
   if (userTurn.held) return;
   const home = Math.round(userTurn.angle / TAU) * TAU, off = userTurn.angle - home;
   if (!userTurn.settling && Math.abs(userTurn.speed) < 2.5) userTurn.settling = true;
   if (userTurn.settling) userTurn.speed += (-9 * off - 6 * userTurn.speed) * dt;   // a soft spring, no overshoot
   else userTurn.speed *= Math.exp(-1.5 * dt);                  // spinning freely, slowing down
   userTurn.angle += userTurn.speed * dt;
-  if (userTurn.settling && Math.abs(off) < 2e-3 && Math.abs(userTurn.speed) < 1e-2) { userTurn.angle = 0; userTurn.speed = 0; }
+  if (userTurn.settling && Math.abs(off) < 2e-3 && Math.abs(userTurn.speed) < 1e-2) {   // home: at rest again
+    countTurns(true);
+    userTurn.angle = 0; userTurn.speed = 0; userTurn.turns = 0; restColours();
+  }
 }
 
 /* Shaking the phone: petals fall (once in a while, however long the shake). */
@@ -110,7 +127,7 @@ function tick(now) {
   const dt = Math.min((now - (state.last || now)) / 1000, 0.1);
   state.last = now;
   if (!state.started) { state.sky += dt; draw(state.sky, true); }
-  else { if (!state.paused) state.t += dt; stepTurn(dt); touchTick(dt); draw(state.t, false); }
+  else { if (!state.paused) state.t += dt; stepTurn(dt); stepColours(dt); touchTick(dt); draw(state.t, false); }
   requestAnimationFrame(tick);
 }
 async function boot() {

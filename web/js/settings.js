@@ -20,14 +20,20 @@ const MESSAGE_PK = 26;           // size of the note in a 965 px tall window (it
 const GRID_ROWS = 90;            // rows of characters to fit in the window - more = finer
 const GLOW = 0.55;               // the soft glow around the characters (0 = none)
 // the roses' colours: from her birthday they turn from one to the next, a little each day, reaching the next one
-// every SHADE_DAYS days, then round again (until her birthday they keep the first). A colour is one "#hex", or four:
-// the shades of the four kinds of rose - lighter, main, darker, warmer - like the four purples they have now
+// every SHADE_DAYS days, then round again (until her birthday they keep the first). Spinning the bouquet a whole turn
+// to the right moves them on to the next colour, to the left back to the one before; the phone remembers, and the
+// next day goes on from there. A colour is one "#hex", or four:
+// the shades of the four kinds of rose - lighter, main, darker, warmer - like the four purples they have now.
+// They go round like a rainbow (from the sky blue back to the purple)
 const ROSE_COLORS = [
   "#ac40e0",                                       // purple: the roses as they are now
   ["#f48fb1", "#de3163", "#a8183f", "#cf2f86"],    // cerise
+  ["#ffa040", "#ff7a00", "#e65100", "#ff5e1a"],    // orange (light orange, orange, deep orange, red orange)
+  ["#fff35c", "#ffe500", "#e0c800", "#f0f030"],    // lemon yellow - greener than the bow's gold
+  ["#a6f03c", "#7fd11b", "#4fa30f", "#c5e83a"],    // lime green - yellower than the leaves, so it stands out (light, lime, deep, chartreuse)
   ["#7aa3f3", "#87ceeb", "#2a6cc4", "#3fb6cf"],    // sky blue (periwinkle, sky blue, deeper blue, turquoise)
 ];
-const SHADE_DAYS = 2;            // days from one colour to the next (1: a new colour every day)
+const SHADE_DAYS = 1;            // days from one colour to the next (1: a new colour every day)
 // TEMPORARY, for reviewing the colours: each day of the cycle goes by in this many seconds, from her birthday on.
 // Set it back to 0 before you push!
 const COLOR_REVIEW = 0;

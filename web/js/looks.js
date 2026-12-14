@@ -28,10 +28,12 @@ const ROSE_MATS = [MAT.rose_lavender, MAT.rose, MAT.rose_deep, MAT.rose_plum];
 const IS_ROSE = new Uint8Array(MATERIALS.length);
 ROSE_MATS.forEach((m) => { IS_ROSE[m] = 1; });
 
-/* The roses' colours today (ROSE_COLORS in settings.js): from her first birthday with the bouquet they turn from
-   one colour to the next, a little each day, reaching it every SHADE_DAYS days, then round again; before that they
-   keep the first. A colour given as four shades sets each kind of rose apart; given as one, the four purples all
-   turn the same way, so they stay four different shades. */
+/* The roses' colours (ROSE_COLORS in settings.js): from her first birthday with the bouquet they move on to the next
+   colour every SHADE_DAYS days (a little each day), then round again; before that they keep the first. Turning the
+   bouquet a whole turn round moves them on too - to the right the next colour, to the left the one before - and this
+   phone or computer remembers where she left them, so the next day carries on from there, not from that day's own
+   colour. A colour given as four shades sets each kind of rose apart; given as one, the four purples all turn the
+   same way, so they stay four different shades. */
 function hexRgb(hex) {
   let s = hex.replace("#", "");
   if (s.length === 3) s = s.split("").map((c) => c + c).join("");
@@ -61,17 +63,43 @@ const ROSE_TINTS = ROSE_COLORS.map((colour) => ROSE_MATS.map((m, i) => {
   const to = rgbHsl(hexRgb(Array.isArray(colour) ? colour[i % colour.length] : colour));
   return sameColour(from, to) ? own.map((rgb) => rgb.slice()) : own.map((rgb) => recolour(rgb, from, to));
 }));
-function setRoseColours(days) {         // the roses' colours that many days after her first birthday with the bouquet
-  const n = ROSE_TINTS.length;
-  let a = 0, b = 0, f = 0;
-  if (n >= 2 && days > 0) { const step = days / SHADE_DAYS; a = Math.floor(step) % n; b = (a + 1) % n; f = step - Math.floor(step); }
+function setRoseColours(at) {           // the roses' colours that far round the cycle (0: the first colour, 1.5: halfway from the second to the third)
+  const n = ROSE_TINTS.length, a = pmod(Math.floor(at), n), b = (a + 1) % n, f = at - Math.floor(at);
   ROSE_MATS.forEach((m, i) => {
     const p = ROSE_TINTS[a][i], q = ROSE_TINTS[b][i];
     MATERIALS[m][1] = p.map((rgb, s) => rgb.map((v, c) => Math.round(v + (q[s][c] - v) * f)));
   });
   return { a, b, f };
 }
-const ROSE_TODAY = setRoseColours(dayNumber(...TODAY) - dayNumber(FIRST_YEAR, BIRTHDAY[0], BIRTHDAY[1]));
+// how far round the cycle the days alone take the colours by that day (they start on her first birthday)
+const daysOfColour = (day) => Math.max(0, day - dayNumber(FIRST_YEAR, BIRTHDAY[0], BIRTHDAY[1])) / SHADE_DAYS;
+const COLOUR_MEMORY = `bouquet colour ${GITHUB_REPO}`;   // (not while looking at another day with "?date=")
+const KEEP_COLOUR = !new URLSearchParams(location.search).has("date");
+// where the colours are round the cycle: "to" where her turns have sent them, "at" what shows (easing there), "from"
+// where they were when the bouquet was last at rest
+const roseColour = (() => {
+  const today = dayNumber(...TODAY);
+  let to = daysOfColour(today);
+  if (KEEP_COLOUR) try {                // where she left them, moved on by the days since
+    const kept = JSON.parse(localStorage.getItem(COLOUR_MEMORY));
+    if (kept && Number.isFinite(kept.at) && Number.isFinite(kept.day)) to = kept.at + Math.max(0, daysOfColour(today) - daysOfColour(kept.day));
+  } catch (e) { /* no storage */ }
+  return { today, from: to, to, at: to };
+})();
+setRoseColours(roseColour.at);
+function turnColours(turns) {           // the bouquet is that many whole turns round from where it was at rest (+: to the right)
+  const c = roseColour;
+  c.to = turns > 0 ? Math.floor(c.from + 1e-6) + turns : turns < 0 ? Math.ceil(c.from - 1e-6) + turns : c.from;
+  if (KEEP_COLOUR) try { localStorage.setItem(COLOUR_MEMORY, JSON.stringify({ at: pmod(c.to, ROSE_TINTS.length), day: c.today })); } catch (e) { /* no storage */ }
+}
+function restColours() { roseColour.from = roseColour.to; }   // at rest again: the next turns count from here
+function stepColours(dt) {              // the colours ease over to where her turns sent them (in about a second)
+  const c = roseColour, gap = c.to - c.at;
+  if (gap === 0 || COLOR_REVIEW > 0) return;
+  c.at = Math.abs(gap) < 0.01 ? c.to : c.at + gap * (1 - Math.exp(-4 * dt));
+  setRoseColours(c.at);
+  ROSE_MATS.forEach(shadesOf);
+}
 const N_SHADE = 12;
 const PALETTE = ["rgb(0,0,0)"];
 function shadesOf(m) {                  // material m's 12 shades, dark to light, into the palette
@@ -85,7 +113,7 @@ MATERIALS.forEach((_, m) => shadesOf(m));
 const N_COLORS = PALETTE.length;
 function reviewColours() {              // TEMPORARY (COLOR_REVIEW in settings.js): a day of the colour cycle every few seconds
   if (!(COLOR_REVIEW > 0)) return null;
-  const days = performance.now() / 1000 / COLOR_REVIEW, now = setRoseColours(days);
+  const days = performance.now() / 1000 / COLOR_REVIEW, now = setRoseColours(days / SHADE_DAYS);
   ROSE_MATS.forEach(shadesOf);
   return { days, ...now };
 }

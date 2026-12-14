@@ -808,6 +808,19 @@ const MESSAGES = `
 782. the direction you thought your life would take isn't necessarily the direction you're meant to keep following.
 783. you're allowed to change your mind about who you are, even if other people still see the old version of you.
 784. sometimes you can go through the same situations over and over again until you finally decide you want to do things differently. please don't punish yourself for taking your time to figure it all out, and be sure to forgive yourself for the mistakes you made while you were growing.
+785. people rarely have the same heart and mindset as you, so sometimes they can't feel you or understand how you feel.
+786. don't mistake the little you see of someone else's life for the entirely of it. there's no need to measure your life against theirs. you're doing well in your own way.
+787. give yourself the time and attention you so often give to others.
+788. you are the biggest role model to yourself, so love yourself more, respect yourself more.
+789. love appears in your life more than you know, unbeknownst to you. it's among the words of people who care for you, in the actions you take, and between the people who love you and whom you love.
+790. somebody loves everything you hate about yourself.
+791. when you really think about it, you are just a temporary person, in a borrowed world, learning how you to be alive and to enjoy being alive.
+792. if you don't believe in yourself, trust the people who believe in you. i believe in you.
+793. sometimes you win the battle, sometimes you build character. no matter what, you still win in some way.
+794. remember to live even when life hurts.
+795. whenever you see yourself less pretty, remember that your face and your body are the results of love from hundreds of generations passed down to you.
+796. realistically, in a hundred years, no one will remember you existed. life should be just about living your bliss and finding things that make you happy while you are living.
+797. you deserve peace and fun and sweet things in your life.
 
 
 
