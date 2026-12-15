@@ -729,98 +729,109 @@ const MESSAGES = `
 703. whatever your decision in this life is, let it bring you peace. life is far too short to live in constant tension.
 704. may your day begin and end with a smile on your face, peace of mind, love in your heart and happiness in your soul.
 705. every situation in life is temporary. so when life is good, make sure you enjoy and receive it fully. when life is not good, remember that it will not last forever and better days are on the way.
-706. i hope you find a little peace in the middle of all dreams you are working hard to achieve.
+706. i hope you find a little peace in the middle of all the dreams you are working hard to achieve.
 707. how amazing and brilliant you are for fighting silent battles and still putting one foot in front of the other.
 708. i know some days are tough, but so are you. you're still awesome even on the rough days.
 709. i hope life gets a little easier for you soon. i hope something good finds you on the days you are tired of being strong.
 710. i hope you find happiness that doesn't need to be loud to feel special. even the little happiness can cheer you up.
-711. i hope you embrace all yourself's flaws. along the way of improving and completing yourself, you don't lose your true self. 
-712. a bright life or an ordinary life, they are both precious as long as you live fully and you are happy with every choice of you.
+711. i hope you embrace all your flaws. along the way of improving and completing yourself, you don't lose your true self. 
+712. a bright life or an ordinary life, they are both precious as long as you live fully and you are happy with every choice you make.
 713. please never dim who you are in an attempt to be liked by everyone, those who matter will love you at full brightness and everyone else can adjust.
 714. in case you're wondering, there are people who will love all the things about you that others made you question.
 715. you are not too much, your heart is golden and all the right people will love you for every version of you.
 716. doing it for little you who didn't think you could. impress the little you.
 717. i hope on the days you feel like you're barely surviving, you remember you have moments coming where you won't believe how alive you feel.
 718. be kinder to yourself, braver with your dreams, and much less bothered about the people who don't get you.
-719. you deserve to be celebrated in everything you do, no matter it's a win or a loss. you give it a try and that is the important part.
-720. you don't have to wait for the big milestones to be proud. i know you are doing absolute best to hold it all together. i'm proud of you.
-721. there are moments where you want to give up, but you don't. you keep showing up, keep pushing through the pain, through the doubt and through the silence. all of that deserve to be acknowledged. thank you for being strong.
-722. you know butterfiles can't see the color of their wings, but we can see how beautiful they are. likewise, you might not think you're good enough but others can see how special and amazing you are.
+719. you deserve to be celebrated in everything you do, no matter whether it's a win or a loss. you give it a try and that is the important part.
+720. you don't have to wait for the big milestones to be proud. i know you are doing your absolute best to hold it all together. i'm proud of you.
+721. there are moments where you want to give up, but you don't. you keep showing up, keep pushing through the pain, through the doubt and through the silence. all of that deserves to be acknowledged. thank you for being strong.
+722. you know butterflies can't see the color of their wings, but we can see how beautiful they are. likewise, you might not think you're good enough but others can see how special and amazing you are.
 723. don't think that because you have no one to reassure you so you start staying silent and keeping all of your emotions inside you.
 724. how incredible you are to carry the mental load, the emotional weight and all the little details it takes to keep life running, and somehow you still show up every day with so much love and grace.
 725. your life is not yours if you always care about what other people think.
 726. it's okay to make a big deal out of things that feel big to you.
 727. you don't need others to agree to feel good about what you're doing.
-728. i hope you never forget how many beautiful things there are about you.'
-729. you are worth keeping, wort committing to, worth making a priority, and worth loving.
-730. life isn't happening to you, it's happening for you. your challenges are there to trigger your growth.
-731. everything becomes extraordinary when you feel gratitude for every little thing that happens to you.
-732. the path ahead may be uncertain, but so were the steps that brought you here.
-733. i don't ask or want you to be tough. you're not tough, you are strong and resilient.
-734. you can never lose if the goal is to experience.
-735. you don't have to rush to become a better version of yourself, to collect all unfinished pieces of your life. there are some days you just need to slow down and enjoy the moment you are in.
-736. if today you just want to eat good, sleep well, sit still and do nothing, then just let it be.
-737. if you fall, i'll pick you up. if not, i'll lay down with you.
-738. it has always been hard, but you have always been brave. and that's why you've gotten this far.
-739. some days you move forward, other days you slow down to catch your breath. they are both progress.
-740. you don't have to try to force an answer out of something that needs more time.
-741. let yourself fall if you must, the person who you are becoming will catch you and hold you in the arms.
-742. there is no shame in emotion. even the earth cries so its flowers can grow.
-743. if today is not as you expected, then tomorrow is a new day with no mistakes in it yet and there are so many fantastic things waiting to be written by you.
-744. all the pain you suffer and all the tears you wipe off silently are not the evidence of weakness, they are proofs that you have hopes, you have dreams and you have courage to go for it.
-745. remember this is your first time on earth so you might feel overwhelmed and lost. it's okay to be like it. everything is going to be okay, take your time.
-746. i hope you never spend so much of your life trying to be understood that you forget to understand yourself.
-747. i hope you become someone your younger self would feel safe with.
-748. i hope you never become a stranger to the softer version of yourself because the world was unkind to you.
-749. i hope you never feel embarrassed about how deeply you care.
-750. i hope you learn to appreciate life while it is happening, not only when it becomes a memory.
-751. i hope, when life eventually asks you to let go of everything, you can say that you were here. not merely existing, not constantly waiting for something better, but truly here. loving people, making mistakes, witnessing beauty, and allowing yourself to be human.
-752. how pretty you are when yourself keeps striving, step by step, becoming a version that you want to be.
-753. be your own therapist, not everyone can understand you.
-754. taking care of yourself at your worst is the bravest thing you ever do.
-755. may your success be louder than your pains, doubts, and struggles. 
-756. i pray the life you're building is everything you once cried for.
-757. i hope you know how much of an incredible person you are. even if it doesn't always feel that way.
-758. if you're making little you proud and giving older you memories then you are doing okay.
-759. getting things wrong is a really standard part of life, to get things right you have to get them wrong first.
-760. you have big dreams because you're capable of achieving them.
-761. there is nothing and no one worth holding yourself back for.
-762. you're someone worth celebrating, loving, believing in, and cheering for. 
-763. you don't have to be proud of where you are to be proud of yourself for making it where you're standing.
-764. everything heals. your heart and mind heals. your wounds heal. your happiness is always going to come back. bad times don't last.
-765. i hope you know how wonderful of a human you are. even if you don't always feel like it.
-766. you deserve to be loved in the seasons you shine and the seasons you silently struggle. even when you can't find the words, you deserve to be seen, heard, and understood.
-767. one day there will be no tears on your pillow. if there are, they are only tears of joy.
-768. the real you isn't your condition, the real you is the sum of everything you have experienced, the loss, the joy, sadness, heartbreak
-769. i don't completely know you, but i know that you are a good person with a soft heart and a kind soul.
-770. maybe you should stop overthinking and just trust the way life happens.
-771. you are you. you love yourself, even if no one loves you anymore.
-772. the purpose of the past can be condensed down to one thing: understanding what you couldn't see while you were living it. you can't change what you knew then, but you can take responsibility for what you know now.
-773. a function of a human being is to live, not to exist. you shouldn't waste your day just to prolong people around you. use your time and live your life. don't waste it.
-774. no one can't fully understand you. they are not supposed to. it's your vision.
-775. what you acknowledge is necessary, what you believe is more important, but who you decide to become is the most indispensable.
-776. remember the reasons why you started and don't forget why you keep moving forward. 
-777. build yourself to be a home for own you.
-778. please grow as you are, it would be a pleasure to get to know you, again.
-779. thank you for always being you.
-780. you don't need to turn everything you love into something productive for it to have a purpose to be loved.
-781. the little things you do every day are shaping the life you're going to be living tomorrow.
-782. the direction you thought your life would take isn't necessarily the direction you're meant to keep following.
-783. you're allowed to change your mind about who you are, even if other people still see the old version of you.
-784. sometimes you can go through the same situations over and over again until you finally decide you want to do things differently. please don't punish yourself for taking your time to figure it all out, and be sure to forgive yourself for the mistakes you made while you were growing.
-785. people rarely have the same heart and mindset as you, so sometimes they can't feel you or understand how you feel.
-786. don't mistake the little you see of someone else's life for the entirely of it. there's no need to measure your life against theirs. you're doing well in your own way.
-787. give yourself the time and attention you so often give to others.
-788. you are the biggest role model to yourself, so love yourself more, respect yourself more.
-789. love appears in your life more than you know, unbeknownst to you. it's among the words of people who care for you, in the actions you take, and between the people who love you and whom you love.
-790. somebody loves everything you hate about yourself.
-791. when you really think about it, you are just a temporary person, in a borrowed world, learning how you to be alive and to enjoy being alive.
-792. if you don't believe in yourself, trust the people who believe in you. i believe in you.
-793. sometimes you win the battle, sometimes you build character. no matter what, you still win in some way.
-794. remember to live even when life hurts.
-795. whenever you see yourself less pretty, remember that your face and your body are the results of love from hundreds of generations passed down to you.
-796. realistically, in a hundred years, no one will remember you existed. life should be just about living your bliss and finding things that make you happy while you are living.
-797. you deserve peace and fun and sweet things in your life.
+728. you are worth keeping, worth committing to, worth making a priority, and worth loving.
+729. life isn't happening to you, it's happening for you. your challenges are there to trigger your growth.
+730. everything becomes extraordinary when you feel gratitude for every little thing that happens to you.
+731. the path ahead may be uncertain, but so were the steps that brought you here.
+732. i don't ask or want you to be tough. you're not tough, you are strong and resilient.
+733. you can never lose if the goal is to experience.
+734. you don't have to rush to become a better version of yourself, to collect all unfinished pieces of your life. there are some days you just need to slow down and enjoy the moment you are in.
+735. if today you just want to eat good, sleep well, sit still and do nothing, then just let it be.
+736. if you fall, i'll pick you up. if not, i'll lie down with you.
+737. it has always been hard, but you have always been brave. and that's why you've gotten this far.
+738. some days you move forward, other days you slow down to catch your breath. they are both progress.
+739. you don't have to try to force an answer out of something that needs more time.
+740. let yourself fall if you must, the person who you are becoming will catch you and hold you in their arms.
+741. there is no shame in emotion. even the earth cries so its flowers can grow.
+742. if today is not as you expected, then tomorrow is a new day with no mistakes in it yet and there are so many fantastic things waiting to be written by you.
+743. all the pain you suffer and all the tears you wipe off silently are not the evidence of weakness, they are proofs that you have hopes, you have dreams and you have courage to go for it.
+744. remember this is your first time on earth so you might feel overwhelmed and lost. it's okay to be like it. everything is going to be okay, take your time.
+745. i hope you never spend so much of your life trying to be understood that you forget to understand yourself.
+746. i hope you become someone your younger self would feel safe with.
+747. i hope you never become a stranger to the softer version of yourself because the world was unkind to you.
+748. i hope you never feel embarrassed about how deeply you care.
+749. i hope you learn to appreciate life while it is happening, not only when it becomes a memory.
+750. i hope, when life eventually asks you to let go of everything, you can say that you were here. not merely existing, not constantly waiting for something better, but truly here. loving people, making mistakes, witnessing beauty, and allowing yourself to be human.
+751. how pretty you are when you keep striving, step by step, becoming a version that you want to be.
+752. be your own therapist, not everyone can understand you.
+753. taking care of yourself at your worst is the bravest thing you ever do.
+754. may your success be louder than your pains, doubts, and struggles. 
+755. i pray the life you're building is everything you once cried for.
+756. i hope you know how much of an incredible person you are. even if it doesn't always feel that way.
+757. if you're making little you proud and giving older you memories then you are doing okay.
+758. getting things wrong is a really standard part of life, to get things right you have to get them wrong first.
+759. you have big dreams because you're capable of achieving them.
+760. there is nothing and no one worth holding yourself back for.
+761. you're someone worth celebrating, loving, believing in, and cheering for. 
+762. you don't have to be proud of where you are to be proud of yourself for making it where you're standing.
+763. everything heals. your heart and mind heal. your wounds heal. your happiness is always going to come back. bad times don't last.
+764. i hope you know how wonderful of a human you are. even if you don't always feel like it.
+765. you deserve to be loved in the seasons you shine and the seasons you silently struggle. even when you can't find the words, you deserve to be seen, heard, and understood.
+766. one day there will be no tears on your pillow. if there are, they are only tears of joy.
+767. the real you isn't your condition, the real you is the sum of everything you have experienced, the loss, the joy, the sadness, the heartbreak.
+768. i don't completely know you, but i know that you are a good person with a soft heart and a kind soul.
+769. maybe you should stop overthinking and just trust the way life happens.
+770. you are you. you love yourself, even if no one loves you anymore.
+771. the purpose of the past can be condensed down to one thing: understanding what you couldn't see while you were living it. you can't change what you knew then, but you can take responsibility for what you know now.
+772. a function of a human being is to live, not to exist. you shouldn't waste your day just to prolong people around you. use your time and live your life. don't waste it.
+773. no one can fully understand you. they are not supposed to. it's your vision.
+774. what you acknowledge is necessary, what you believe is more important, but who you decide to become is the most indispensable.
+775. remember the reasons why you started and don't forget why you keep moving forward. 
+776. build yourself to be a home for your own.
+777. please grow as you are, it would be a pleasure to get to know you, again.
+778. thank you for always being you.
+779. you don't need to turn everything you love into something productive for it to have a purpose to be loved.
+780. the little things you do every day are shaping the life you're going to be living tomorrow.
+781. the direction you thought your life would take isn't necessarily the direction you're meant to keep following.
+782. you're allowed to change your mind about who you are, even if other people still see the old version of you.
+783. sometimes you can go through the same situations over and over again until you finally decide you want to do things differently. please don't punish yourself for taking your time to figure it all out, and be sure to forgive yourself for the mistakes you made while you were growing.
+784. people rarely have the same heart and mindset as you, so sometimes they can't feel you or understand how you feel.
+785. don't mistake the little you see of someone else's life for the entirety of it. there's no need to measure your life against theirs. you're doing well in your own way.
+786. give yourself the time and attention you so often give to others.
+787. you are the biggest role model to yourself, so love yourself more, respect yourself more.
+788. love appears in your life more than you know, unbeknownst to you. it's among the words of people who care for you, in the actions you take, and between the people who love you and whom you love.
+789. somebody loves everything you hate about yourself.
+790. when you really think about it, you are just a temporary person, in a borrowed world, learning how to be alive and to enjoy being alive.
+791. if you don't believe in yourself, trust the people who believe in you. i believe in you.
+792. sometimes you win the battle, sometimes you build character. no matter what, you still win in some way.
+793. remember to live even when life hurts.
+794. whenever you see yourself less pretty, remember that your face and your body are the results of love from hundreds of generations passed down to you.
+795. realistically, in a hundred years, no one will remember you existed. life should be just about living your bliss and finding things that make you happy while you are living.
+796. you deserve peace and fun and sweet things in your life.
+797. you don't have to be good at everything you try. some things can simply make you happy.
+798. i hope you never stop believing in beautiful things.
+799. somewhere between growing and becoming, don't forget to enjoy being you.
+800. you don't have to turn every interest into a talent, enjoying it is enough.
+801. you can be proud of yourself without having to prove anything to anyone.
+802. not every beautiful chapter begins with knowing what you're doing.
+803. as long as you dream, there's more to discover in your life.
+804. keep the things that make your world feel a little more colorful.
+805. don't let the fear of being different stop you from living a life that feels familiar to your heart.
+806. nothing in this world can hurt you more than your own thoughts, and nothing can heal you like they can.
+807. stop apologizing just because you have emotions.
+808. your future needs you way more than your past does.
 
 
 
