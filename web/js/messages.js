@@ -832,6 +832,27 @@ const MESSAGES = `
 806. nothing in this world can hurt you more than your own thoughts, and nothing can heal you like they can.
 807. stop apologizing just because you have emotions.
 808. your future needs you way more than your past does.
+809. maybe you don't realize how good you're doing because you keep raising the bar.
+810. if you don't speed enough time getting to know yourself, you'll end up absorbing everyone else's definition of you.
+811. if anyone is magically going to appear and suddenly make your life better, just know that person is always going to be you.
+812. if you're ever feeling down, put your hands on your heart and feel it, it's the sound of cheering you.
+813. sometimes it takes longer than what you planned, but never give up, never let desperation change your destination.
+814. in order to love who you are, you must not hate the experiences that shaped you. the mistakes that you've made and the hardship that you've faced is exactly what makes you the person that you are today.
+815. life doesn't always get easier, you just get better at carrying it.
+816. may good things always be around you.
+817. be so rooted in yourself that nobody's absence or presence can disturb your peace.
+818. your mind is your home, make it safe, make it calm, make it kind.
+819. i hope you believe that you can still make a beautiful life for yourself even if you lost many years of it to grief, or darkness, or a wound that wouldn't close.
+820. you can't force someone to see that you're a blessing. sometimes you just gotta let them miss out.
+821. let it hurt for a while, and then let it become a beautiful flower in the garden of your growth.
+822. you're so unique and your face is so pretty. don't look like anyone, you're not just anyone. you'd rather be a nobody than to be like everyone.
+823. push yourself because no one else is going to do it for you.
+824. make your heart the prettiest thing about you.
+825. you are the greatest project you are working and will work on. restart, reset, refocus as many times you need. just don't give up.
+826. i hope you always love with your whole heart, even when nobody else understands why.
+827. if your version of happiness looks different from everyone else's, let it. you're allowed to live a life that makes sense to you.
+828. may your life fulfil a scandalously amout of joy even when being alone or when you are surrounded with people you care and love.
+829. you might feel clueless and unsure but lets all continue and see where the future brings you.
 
 
 
