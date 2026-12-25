@@ -853,6 +853,10 @@ const MESSAGES = `
 827. if your version of happiness looks different from everyone else's, let it. you're allowed to live a life that makes sense to you.
 828. may your life fulfil a scandalously amout of joy even when being alone or when you are surrounded with people you care and love.
 829. you might feel clueless and unsure but lets all continue and see where the future brings you.
+830. may this next chapter bring you closer to the life that feels like your own.
+831. i hope that every day passes, you treasure the existance of yourself on this world a little bit more.
+832. i hope the world admires you as much as i do.
+ 
 
 
 
@@ -866,7 +870,7 @@ const MESSAGES = `
 
 [Christmas Eve] today! | Santa is checking his list one last time tonight. don't worry, you're definitely on the nice one. also keep yourself warm. (December 24th)
 
-[Merry Christmas!] | hope you have a great holiday. Santa is coming, 'cause you have been kind this year. (December 25th)
+[Merry Christmas!] | wishing you a christmas filled with little joys and i wish you peace, endless happiness, good health, and everything your good heart hopes for. (December 25th)
 
 it's [New Year's Eve!] | before this year ends, i wanna tell you: | thank you for helping me, thank you for being there, thank you for listening, thank you for understanding, thank you for believing, thank you for showing up, thank you for making life feel a little lighter. (December 31st)
 
